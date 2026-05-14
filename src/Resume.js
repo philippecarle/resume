@@ -5,6 +5,7 @@ import CertificateList from "./components/CertificateList";
 import EducationList from "./components/EducationList";
 import ExperienceList from "./components/ExperienceList";
 import InterestList from "./components/InterestList";
+import PublicationList from "./components/PublicationList";
 import ReferenceList from "./components/ReferenceList";
 import Separator from "./components/Separator";
 import Skills from "./components/Skills";
@@ -37,6 +38,8 @@ const Resume = () => (
             <Skills skills={resume.skills} />
             <Separator />
             <CertificateList list={resume.certificates} />
+            <Separator />
+            <PublicationList list={resume.publications} />
           </Col>
           <Separator />
         </Row>

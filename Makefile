@@ -13,7 +13,7 @@ help: ## Display help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
 
 init: stop ## Build image and install npm dependencies
-	docker compose build --remove-orphans
+	docker compose build
 	$(YARN) install --force
 
 yarn: stop ## Execute yarn with CMD and ARGS

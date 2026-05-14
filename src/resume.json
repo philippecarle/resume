@@ -183,6 +183,14 @@
       "url": "https://bcert.me/smcrpglft"
     }
   ],
+  "publications": [
+    {
+      "name": "Self-Managed Systems (Autonomic Computing)",
+      "publisher": "Vancouver PHP Meetup",
+      "releaseDate": "2026-05-07",
+      "summary": "Presented a technical talk on applying autonomic computing concepts to self-managed systems that monitor, adapt, and recover with less manual intervention."
+    }
+  ],
   "skills": [
     {
       "name": "Dev",
