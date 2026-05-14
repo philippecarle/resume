@@ -24,7 +24,9 @@ const Experience = ({
       </Col>
     </Row>
 
-    <ReactMarkdown className={"text-justify"}>{summary}</ReactMarkdown>
+    <div className={"text-justify"}>
+      <ReactMarkdown>{summary}</ReactMarkdown>
+    </div>
 
     {highlights.length > 0 && (
       <div className="highlights">
