@@ -1,6 +1,6 @@
+import { Fragment } from "react";
 import ReactMarkdown from "react-markdown";
 import Period from "./Period";
-import React from "react";
 
 const Education = ({
   education: { institution, area, studyType, startDate, endDate, gpa, courses },
@@ -17,9 +17,7 @@ const Education = ({
     <ul className={"list-condensed list-unstyled"}>
       {courses.map((course) => (
         <li key={course}>
-          <ReactMarkdown components={{ p: React.Fragment }}>
-            {course}
-          </ReactMarkdown>
+          <ReactMarkdown components={{ p: Fragment }}>{course}</ReactMarkdown>
         </li>
       ))}
     </ul>

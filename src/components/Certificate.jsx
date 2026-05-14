@@ -1,11 +1,11 @@
-import Moment from "moment";
+import { formatDate } from "../utils/date";
 
 const Certificate = ({ certificate: { name, date, issuer, url } }) => (
   <div className={"mb-3"}>
     <h4 className={"pb-2"}>
       {name}
       <br />
-      <small>{Moment(date).format("MMM YYYY")}</small>
+      <small>{formatDate(date, "MMM YYYY")}</small>
     </h4>
     <p>
       {issuer}

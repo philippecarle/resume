@@ -1,4 +1,4 @@
-import Moment from "moment";
+import { formatDate } from "../utils/date";
 
 const Period = ({
   startDate,
@@ -6,8 +6,8 @@ const Period = ({
   format = "MMMM YYYY",
   defaultValue = "Present",
 }) => {
-  const start = startDate ? Moment(startDate).format(format) : defaultValue;
-  const end = endDate ? Moment(endDate).format(format) : defaultValue;
+  const start = startDate ? formatDate(startDate, format) : defaultValue;
+  const end = endDate ? formatDate(endDate, format) : defaultValue;
 
   return start !== end ? `${start} - ${end}` : start;
 };

@@ -1,5 +1,5 @@
-import Moment from "moment";
 import ReactMarkdown from "react-markdown";
+import { formatDate } from "../utils/date";
 
 const Publication = ({
   publication: { name, publisher, releaseDate, website, summary },
@@ -9,7 +9,7 @@ const Publication = ({
       {name}
       <br />
       <small>
-        {publisher} - {Moment(releaseDate).format("MMM D, YYYY")}
+        {publisher} - {formatDate(releaseDate, "MMM D, YYYY")}
       </small>
     </h4>
     <ReactMarkdown>{summary}</ReactMarkdown>

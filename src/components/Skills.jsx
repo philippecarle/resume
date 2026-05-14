@@ -1,9 +1,8 @@
 import Skill from "./Skill";
 import { Col, Row } from "react-bootstrap";
 import Separator from "./Separator";
-import React from "react";
 
-const Skills = function ({ skills }) {
+const Skills = ({ skills }) => {
   const sortedSkills = [...skills].sort(
     (a, b) => b.keywords.length - a.keywords.length,
   );
@@ -26,7 +25,7 @@ const Skills = function ({ skills }) {
         array={array}
         span={6}
         offset={6}
-        className={"d-none .d-md-block"}
+        className={"d-none d-md-block"}
       />
     </div>
   );

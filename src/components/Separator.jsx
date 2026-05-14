@@ -7,12 +7,14 @@ const Separator = ({
   offset = 0,
   ...props
 }) => {
+  if (index === array.length - 1) {
+    return null;
+  }
+
   return (
-    index !== array.length - 1 && (
-      <Col xs={{ span: span, offset: offset }} {...props}>
-        <hr className={"my-4"} />
-      </Col>
-    )
+    <Col xs={{ span, offset }} {...props}>
+      <hr className={"my-4"} />
+    </Col>
   );
 };
 

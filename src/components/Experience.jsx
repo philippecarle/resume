@@ -1,7 +1,7 @@
+import { Fragment } from "react";
 import ReactMarkdown from "react-markdown";
 import { Col, Row } from "react-bootstrap";
 import Period from "./Period";
-import React from "react";
 
 const Experience = ({
   experience: { company, position, summary, startDate, endDate, highlights },
@@ -37,7 +37,7 @@ const Experience = ({
         <ul className="list-condensed">
           {highlights.map((highlight) => (
             <li key={highlight}>
-              <ReactMarkdown components={{ p: React.Fragment }}>
+              <ReactMarkdown components={{ p: Fragment }}>
                 {highlight}
               </ReactMarkdown>
             </li>
