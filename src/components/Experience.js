@@ -26,21 +26,23 @@ const Experience = ({
 
     <ReactMarkdown className={"text-justify"}>{summary}</ReactMarkdown>
 
-    <div className="highlights">
-      <p className="mt-3">
-        <u>Highlights:</u>
-      </p>
+    {highlights.length > 0 && (
+      <div className="highlights">
+        <p className="mt-3">
+          <u>Highlights:</u>
+        </p>
 
-      <ul className="list-condensed">
-        {highlights.map((highlight) => (
-          <li key={highlight}>
-            <ReactMarkdown components={{ p: React.Fragment }}>
-              {highlight}
-            </ReactMarkdown>
-          </li>
-        ))}
-      </ul>
-    </div>
+        <ul className="list-condensed">
+          {highlights.map((highlight) => (
+            <li key={highlight}>
+              <ReactMarkdown components={{ p: React.Fragment }}>
+                {highlight}
+              </ReactMarkdown>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
   </div>
 );
 

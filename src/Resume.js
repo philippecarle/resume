@@ -9,6 +9,7 @@ import PublicationList from "./components/PublicationList";
 import ReferenceList from "./components/ReferenceList";
 import Separator from "./components/Separator";
 import Skills from "./components/Skills";
+import Volunteering from "./components/Volunteering";
 import { DarkModeProvider } from "./components/DarkModeContext";
 import DarkModeToggle from "./components/DarkModeToggle";
 
@@ -45,6 +46,8 @@ const Resume = () => (
         </Row>
         <Row>
           <Col md={8}>
+            <Volunteering volunteering={resume.volunteer} />
+            <Separator />
             <InterestList list={resume.interests} />
           </Col>
           <Col md={4} className={"text-start"}>

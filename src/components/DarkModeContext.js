@@ -33,6 +33,10 @@ function DarkModeProvider({ children }) {
     };
 
     mediaQuery.addEventListener("change", handleSystemThemeChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleSystemThemeChange);
+    };
   }, [darkMode]);
 
   const toggleDarkMode = () => {

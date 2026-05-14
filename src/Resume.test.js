@@ -16,7 +16,8 @@ test("All Section titles are rendered", () => {
   expect(headings[1]).toContainHTML("Skills");
   expect(headings[2]).toContainHTML("Certifications");
   expect(headings[3]).toContainHTML("Speaking");
-  expect(headings[4]).toContainHTML("Interests");
-  expect(headings[5]).toContainHTML("Education");
-  expect(headings[6]).toContainHTML("References");
+  expect(headings[4]).toContainHTML("Volunteering");
+  expect(headings[5]).toContainHTML("Interests");
+  expect(headings[6]).toContainHTML("Education");
+  expect(headings[7]).toContainHTML("References");
 });

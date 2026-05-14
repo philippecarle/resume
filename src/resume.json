@@ -7,7 +7,7 @@
     "email": "c@rlephilip.pe",
     "phone": "+1 368 999 9923",
     "website": "https://ca.rlephilip.pe",
-    "summary": "**Experienced Staff Engineer with 15+ years in freelancing, startups, and an international industrial group, specializing in PHP, JavaScript, Go, and Python.**\n\nKnown for delivering high-quality, maintainable solutions and fostering team growth, I bring a strategic, business-driven approach with strong technical leadership, mentorship, and clear communication skills. As a Staff Engineer, I focus on architectural ownership, platform strategy, and helping teams balance fast, effective delivery with robust quality standards.\n\nThis resume is maintained in compliance with the JSON Resume initiative for a JSON-based standard ([Github Repository](https://github.com/philippecarle/resume)).\n\n I am a French citizen and a Permanent Resident of Canada.",
+    "summary": "Staff Engineer specializing in platform architecture, distributed systems, AWS, and developer enablement. 15+ years across SaaS, startups, industrial software, and consulting, with a track record of leading core platform work across photo processing, identity, billing, email infrastructure, and high-volume operational systems.",
     "location": {
       "address": "2131 16 St SW",
       "postalCode": "T2T 4E5",
@@ -39,12 +39,12 @@
       "position": "Staff Engineer",
       "website": "https://www.pixieset.com",
       "startDate": "2026-03-23",
-      "summary": "[Pixieset](https://www.pixieset.com) is an all-in-one platform empowering photographers with tools for business management, from photo delivery and print sales to web services, contracts, and payment collection.\n\nAs Staff Engineer overseeing the Platform teams, I provide architectural ownership and technical leadership across major platform systems, including CPS and CES. I help shape ambiguous work into clear plans, guide complex technical decisions, and raise the team's level through mentorship, planning, and pragmatic engineering judgment.",
+      "summary": "",
       "highlights": [
-        "Took deep architectural ownership of major platform systems",
-        "Provided technical leadership across Platform teams through clear planning, sound judgment, and mentorship",
-        "Brought clarity to ambiguous initiatives by shaping direction, decomposing complexity, and aligning stakeholders",
-        "Helped engineers do their best work through coaching, design reviews, and collaborative technical standards"
+        "Own architectural direction for major platform systems",
+        "Provide technical leadership across Platform teams through clear planning, sound judgment, and mentorship",
+        "Bring clarity to ambiguous initiatives by shaping direction, decomposing complexity, and aligning stakeholders",
+        "Coach engineers through design reviews, planning, and collaborative technical standards"
       ]
     },
     {
@@ -73,11 +73,11 @@
       "endDate": "2023-01-13",
       "summary": "[TLD Group](https://www.tld-group.com) is a global leader in aviation ground support equipment design and service.\n\nAs Tech Lead, I guided a critical migration of TLD's highly complex intranet from legacy PHP to Symfony, ensuring compatibility with PHP 7 and 8 and integrating with the company’s ERP. I directed an international team across time zones, recruited top talent, and led ERP modernization, ensuring seamless portal integration for our new Infor LN system.",
       "highlights": [
-        "Led international team through ERP and codebase migration challenges",
-        "Championed SDLC best practices, CI/CD pipelines, and rigorous code reviews",
-        "Designed scalable solutions to transition 1M lines of procedural PHP to Symfony",
-        "Orchestrated ERP transition from on-prem Baan IV to cloud-based Infor LN",
-        "Worked with and learned from top-tier contractors from Sensiolabs, the creators of Symfony"
+        "Led an international engineering team through ERP modernization and large-scale legacy code migration",
+        "Established SDLC practices, CI/CD pipelines, and code review standards across the team",
+        "Designed migration strategy for a 1M-line procedural PHP codebase moving to Symfony",
+        "Directed integration strategy for the transition from on-prem Baan IV to cloud-based Infor LN",
+        "Collaborated with SensioLabs consultants to guide Symfony architecture and migration strategy"
       ]
     },
     {
@@ -88,9 +88,9 @@
       "endDate": "2016-06-20",
       "summary": "Apodis Pharma delivers advanced B2B services for over 1,000 French pharmacies.\n\nI led a 10-person team in developing a Symfony-based custom store solution for pharmacies, fully compliant with the [Pharma-ML XML standard](https://www.csrp.fr/documentation/pharma-ml). The system included sophisticated discount and cost calculations and analytics for pharmacy sales data, supporting Apodis in raising €7 million in funding.",
       "highlights": [
-        "Enhanced business agility in a startup environment, guiding a cross-functional team",
-        "Implemented large-scale data analytics to deliver actionable pharmacy insights and profit optimization",
-        "Played a pivotal role in securing €7M funding with data-driven applications"
+        "Led a 10-person engineering team building Symfony-based commerce and analytics systems for pharmacy customers",
+        "Designed data analytics capabilities that surfaced actionable pharmacy sales insights and profit optimization opportunities",
+        "Delivered data-driven product capabilities that supported Apodis in securing €7M in funding"
       ]
     },
     {
@@ -100,9 +100,9 @@
       "endDate": "2013-09-01",
       "summary": "Founded Itch, providing web development and graphic design services to a diverse client base.\n\nGrew a successful freelance business by honing both technical and client relationship skills, delivering high-quality solutions tailored to each client’s needs.",
       "highlights": [
-        "Built a successful freelance business from the ground up",
-        "Developed expertise in client management, accounting, and project delivery",
-        "Continually adapted skills and knowledge to stay at the forefront of tech"
+        "Founded and operated a freelance web development and design business serving a diverse client base",
+        "Managed end-to-end delivery across sales, client relationships, accounting, design, and implementation",
+        "Adapted services and technical direction across changing web platform expectations"
       ]
     },
     {
@@ -112,8 +112,8 @@
       "endDate": "2015-09-01",
       "summary": "Lectured on graphic design and web technologies at [University of Tours, France](https://www.univ-tours.fr/) and a [private college](https://notredamelariche.fr/index.html), with over 500 hours per year alongside my full-time role.",
       "highlights": [
-        "Developed skills in pedagogy, curriculum design, and effective communication",
-        "Passed on knowledge and inspired students in a variety of tech subjects"
+        "Designed and delivered curriculum in graphic design and web technologies for 500+ teaching hours per year",
+        "Translated professional software and design experience into practical instruction for students"
       ]
     },
     {
@@ -123,9 +123,9 @@
       "endDate": "2008-09-01",
       "summary": "[Théâtre Nouvel Olympia](https://cdntours.fr) is a public theater focused on contemporary performances.\n\nSupported the public relations department in roles from data analysis to ticket management, creating cost-effective solutions and helping promote the theater’s offerings to a diverse audience.",
       "highlights": [
-        "Showcased adaptability in handling various roles from data analysis to catering",
-        "Implemented efficient solutions, enhancing audience reach and engagement",
-        "Deepened appreciation for culture and the arts through meaningful work"
+        "Created practical software and data workflows to support ticketing, analysis, and public relations operations",
+        "Coordinated across public relations, ticket management, analysis, and audience support responsibilities",
+        "Built operational judgment and communication skills in a public cultural institution"
       ]
     }
   ],
@@ -193,14 +193,14 @@
   ],
   "skills": [
     {
-      "name": "Dev",
-      "level": "🎖️ Senior",
+      "name": "Development",
+      "level": "Senior",
       "keywords": [
         "PHP",
         "Symfony",
         "Laravel",
         "API Platform",
-        "Javascript",
+        "JavaScript",
         "React",
         "Python",
         "Go",
@@ -211,19 +211,19 @@
     },
     {
       "name": "Database",
-      "level": "🥞 Consumer",
+      "level": "Practitioner",
       "keywords": [
         "MySQL",
         "PostgreSQL",
         "SQL Server",
-        "ElasticSearch",
+        "Elasticsearch",
         "MongoDB",
         "Redis"
       ]
     },
     {
       "name": "Testing",
-      "level": "🌵 Aficionado",
+      "level": "Advanced",
       "keywords": [
         "PHPUnit",
         "Postman/Bruno",
@@ -235,7 +235,7 @@
     },
     {
       "name": "AWS",
-      "level": "☁️ Builder",
+      "level": "Advanced",
       "keywords": [
         "CloudFormation",
         "CDK",
@@ -245,13 +245,12 @@
         "RDS",
         "SQS/SNS",
         "CloudWatch",
-        "API Gateway",
-        "..."
+        "API Gateway"
       ]
     },
     {
       "name": "Best Practices",
-      "level": "💂 Guard",
+      "level": "Advocate",
       "keywords": [
         "SOLID",
         "DRY",
@@ -261,26 +260,26 @@
       ]
     },
     {
-      "name": "Devops",
-      "level": "❤️ Lover",
+      "name": "DevOps",
+      "level": "Advanced",
       "keywords": [
-        "Gitlab CI",
+        "GitLab CI",
         "Continuous Delivery",
-        "Feature flags",
+        "Feature Flags",
         "Docker"
       ]
     },
     {
-      "name": "System",
-      "level": "👷‍♂️ Admin",
+      "name": "System Administration",
+      "level": "Administrator",
       "keywords": [
         "Ansible",
         "Bash"
       ]
     },
     {
-      "name": "Project",
-      "level": "🎬 Director",
+      "name": "Project Leadership",
+      "level": "Leader",
       "keywords": [
         "Agile",
         "Scrum",
@@ -290,11 +289,11 @@
     },
     {
       "name": "Design",
-      "level": "🧓 Veteran",
+      "level": "Veteran",
       "keywords": [
         "Photoshop",
         "Illustrator",
-        "Indesign"
+        "InDesign"
       ]
     }
   ],
@@ -316,7 +315,7 @@
     {
       "name": "Travel ✈️",
       "keywords": [
-        "United States of America 🇺🇸",
+        "USA 🇺🇸",
         "Spain 🇪🇸",
         "Portugal 🇵🇹",
         "Scotland 🇬🇧",
@@ -345,18 +344,18 @@
         "Black Rock Desert 🏜️",
         "Nevada 🌄",
         "Festival 🎉",
-        "8 editions 🔟"
+        "10 editions"
       ]
     }
   ],
   "references": [
     {
       "name": "Gregory Gautry - IT Group Director at TLD",
-      "reference": "As IT Director, it is very interesting and efficient to work with Philippe. \nPhilippe is able to step back from the technical aspect of things and face the customers to collect their pains and their needs. Philippe is solution-oriented, trying to find the best compromise between the technical debt and the impact on the business.\nOn another side, Philippe is eager to bring continuous improvement on both technical and non-technical side of the job. \nHe is a very good point of contact for the team. He voices topics no matter if they are good or bad so we can sit around the table and identify ways to improve or grab opportunities. He is very dedicated to make things work.\nAs an ex IT Tech person, I like to discuss design and technology with Philippe. He is very knowledgeable, with a DevOps approach of things: we build things to make them stable and smooth to operate and improve. He is used to cover functional specifications through design, implementation, CI/CD, release management, communication... \nHe is constantly investing on improving his toolbox.\nIn short words, Philippe is a passionated and invested expert in web applications, with a very human approcach focusing on making things better, smoother and more sustainable."
+      "reference": "As IT Director, it is very interesting and efficient to work with Philippe. \nPhilippe is able to step back from the technical aspect of things and face the customers to collect their pains and their needs. Philippe is solution-oriented, trying to find the best compromise between the technical debt and the impact on the business.\nAs an ex IT Tech person, I like to discuss design and technology with Philippe. He is very knowledgeable, with a DevOps approach of things: we build things to make them stable and smooth to operate and improve.\nIn short words, Philippe is a passionate and invested expert in web applications, with a very human approach focusing on making things better, smoother and more sustainable."
     },
     {
       "name": "Philippe Khill - former manager at TLD",
-      "reference": "I had the chance to work with Philippe Carle for a few months. I really appreciated his professionalism, his ability to listen and his kindness, which are essential qualities for a lead-developer. \nThe discussions I was able to have with Philippe were very enriching, technically and humanly speaking. I hope we will be able to work together again soon."
+      "reference": "I had the chance to work with Philippe Carle for a few months. I really appreciated his professionalism, his ability to listen and his kindness, which are essential qualities for a lead developer. \nThe discussions I was able to have with Philippe were very enriching, technically and humanly speaking."
     }
   ]
 }
