@@ -4,6 +4,7 @@ services:
     working_dir: /usr/app
     volumes:
       - .:/usr/app
+      - resume_node_modules:/usr/app/node_modules
     ports:
       - "3000:3000"
 
@@ -22,4 +23,7 @@ services:
     volumes:
       - ./build:/usr/share/nginx/html:readonly
     ports:
-      - "8000:80"
+      - "8001:80"
+
+volumes:
+  resume_node_modules:
