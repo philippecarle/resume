@@ -32,6 +32,10 @@ Publish only `build/`. The website works without JavaScript. The website and lin
 
 The public data excludes the phone number, street address and postal code. To include a phone number in the application PDF, set `RESUME_PHONE` in the ignored `.env.local` file or your environment. For example, use `RESUME_PHONE="+1 403 555 0100"`. Leave it unset for a PDF without a phone number. Keep `artifacts/` private.
 
+## Publishing
+
+Push to `master` to publish [ca.rlephilip.pe](https://ca.rlephilip.pe). The [workflow](.github/workflows/resume.yml) checks the résumé and links before uploading only `build/` to GitHub Pages. Pull requests and other branches run checks without publishing. Keep the Pages source set to GitHub Actions and the custom domain set to `ca.rlephilip.pe` in this repository.
+
 ## Verification
 
 GitHub Actions runs checks for pushes and pull requests with a fictional phone number. The PDF tests verify two searchable A4 pages, work history, skills and contact visibility. The browser tests cover a JavaScript-free visit, dark mode, seven viewport widths and two visual baselines. The link check fails for broken destinations and warns when sites block automated requests or are temporarily unavailable.
