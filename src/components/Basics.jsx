@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { FaGithub, FaLinkedin, FaStackOverflow, FaGlobe } from "react-icons/fa";
 import { Col, Image, Row } from "react-bootstrap";
 import ReactMarkdown from "react-markdown";
@@ -6,7 +7,7 @@ import Separator from "./Separator";
 const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 
 const profileIcons = {
-  Github: FaGithub,
+  GitHub: FaGithub,
   LinkedIn: FaLinkedin,
   "Stack Overflow": FaStackOverflow,
 };
@@ -30,6 +31,35 @@ const ProfileIcon = ({ network }) => {
   return <Icon aria-hidden="true" focusable="false" />;
 };
 
+const Summary = ({ name, label, picture, summary }) => {
+  const [photoFailed, setPhotoFailed] = useState(false);
+
+  return (
+    <Row id="summary">
+      <Col xs={12} md>
+        <ReactMarkdown>{summary}</ReactMarkdown>
+      </Col>
+      {picture && !photoFailed && (
+        <Col
+          xs={12}
+          md="auto"
+          className="order-first order-md-last mb-3 mb-md-0 text-center"
+        >
+          <Image
+            src={picture}
+            alt={`${name}, ${label}`}
+            className="profile-picture"
+            onError={() => setPhotoFailed(true)}
+            fluid
+            roundedCircle
+            thumbnail
+          />
+        </Col>
+      )}
+    </Row>
+  );
+};
+
 const Basics = ({
   languages,
   basics: {
@@ -46,12 +76,12 @@ const Basics = ({
 }) => (
   <div id="basics">
     <Row className={"pt-2"}>
-      <Col md={6} sm={12}>
+      <Col lg={6} xs={12}>
         <h1>{name}</h1>
         <h3>{label}</h3>
       </Col>
-      <Col md={2} sm={12} className={"text-md-end text-start"}>
-        <ul className={"list-unstyled d-grid gap-2 pt-4"}>
+      <Col lg={2} sm={4} xs={6} className="text-lg-end">
+        <ul className="list-unstyled d-grid gap-2 pt-2 pt-lg-4">
           <li>{address}</li>
           <li>
             {city} {region} {postalCode}
@@ -59,8 +89,8 @@ const Basics = ({
           <li>{regionNames.of(countryCode) ?? countryCode}</li>
         </ul>
       </Col>
-      <Col md={2} sm={12} className={"text-start"}>
-        <ul className={"list-unstyled d-grid gap-2 pt-4"}>
+      <Col lg={2} sm={4} xs={6}>
+        <ul className="list-unstyled d-grid gap-2 pt-2 pt-lg-4">
           <li>
             <a href={getPhoneHref(phone)}>{phone}</a>
           </li>
@@ -68,12 +98,12 @@ const Basics = ({
             <a href={`mailto:${email}`}>{email}</a>
           </li>
           <li>
-            <a href={website}>{website}</a>
+            <a href={website}>{new URL(website).hostname}</a>
           </li>
         </ul>
       </Col>
-      <Col md={2} className={"text-md-end text-start"}>
-        <ul className={"list-unstyled d-grid gap-2 pt-4"}>
+      <Col lg={2} sm={4} xs={12} className="text-sm-end">
+        <ul className="list-unstyled d-flex flex-wrap d-sm-grid gap-2 pt-2 pt-lg-4">
           {profiles.map(({ network, url }) => (
             <li key={`${network}-${url}`}>
               <span>
@@ -108,30 +138,7 @@ const Basics = ({
       </>
     )}
 
-    <Row id="summary">
-      <Col md={8} lg={8} xl={10} className={"mb-0 text-justify"}>
-        <ReactMarkdown>{summary}</ReactMarkdown>
-      </Col>
-      <Col
-        md={4}
-        lg={3}
-        xl={2}
-        className="order-first order-md-last offset-lg-1 offset-xl-0"
-      >
-        <Row className="justify-content-center">
-          <Col md={12} xs={8}>
-            <Image
-              src={picture}
-              alt={`${name}, ${label}`}
-              fluid
-              roundedCircle
-              thumbnail
-            />
-          </Col>
-        </Row>
-        <Separator className="d-md-none" />
-      </Col>
-    </Row>
+    <Summary name={name} label={label} picture={picture} summary={summary} />
   </div>
 );
 

@@ -1,4 +1,4 @@
-#experience {
+.experience {
   h4 {
     font-weight: 600;
     small {
@@ -7,11 +7,11 @@
   }
 
   .highlights {
-    ul {
-      columns: 2;
-      li {
-        break-inside: avoid-column;
-      }
+    padding-left: 1.25em;
+
+    li {
+      margin-bottom: 0.45em;
+      break-inside: avoid;
     }
   }
 }

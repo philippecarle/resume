@@ -7,7 +7,7 @@
     "email": "c@rlephilip.pe",
     "phone": "+1 368 999 9923",
     "website": "https://ca.rlephilip.pe",
-    "summary": "Staff Engineer specializing in platform architecture, distributed systems, AWS, and developer enablement. 15+ years across SaaS, startups, industrial software, and consulting, with a track record of leading core platform work across photo processing, identity, billing, email infrastructure, and high-volume operational systems.",
+    "summary": "I set technical direction for three Platform teams at Pixieset and mentor their tech leads. My 15+ years in software engineering include modernizing a million-line PHP application and scaling photo processing to billions of images. Today I design distributed systems on AWS and build AI agent workflows for issue triage and code review.",
     "location": {
       "address": "2131 16 St SW",
       "postalCode": "T2T 4E5",
@@ -17,7 +17,7 @@
     },
     "profiles": [
       {
-        "network": "Github",
+        "network": "GitHub",
         "username": "philippecarle",
         "url": "https://github.com/philippecarle"
       },
@@ -39,12 +39,14 @@
       "position": "Staff Engineer",
       "website": "https://www.pixieset.com",
       "startDate": "2026-03-23",
-      "summary": "",
+      "summary": "I lead design reviews and plan projects across [Pixieset](https://www.pixieset.com)’s photo infrastructure, email and notification services, identity, and billing. After my promotion, I guided the handover to my successor as Platform Tech Lead.",
       "highlights": [
-        "Own architectural direction for major platform systems",
-        "Provide technical leadership across Platform teams through clear planning, sound judgment, and mentorship",
-        "Bring clarity to ambiguous initiatives by shaping direction, decomposing complexity, and aligning stakeholders",
-        "Coach engineers through design reviews, planning, and collaborative technical standards"
+        "Led the rollout of multi-user data synchronization across all products in two sprints. The identity team maintains one shared library while product teams run their own infrastructure.",
+        "Cut email rendering time by 98% and saved an estimated $10,000 a year by moving MJML rendering to AWS Lambda. CPU usage on EC2 workers fell from 20–90% to about 5%.",
+        "Led the design of a phased migration to refocus a legacy service on notifications. Built a country lookup service on Cloudflare Workers and proposed extracting PDF generation and help center search next.",
+        "Designed a dedicated worker to move Stripe billing out of the legacy gallery application and prototyped event delivery through Amazon EventBridge.",
+        "Introduced Supervisor for background workers in new services and standardized tracing with OpenTelemetry. Engineers can now follow messages through Amazon SNS and SQS in Grafana.",
+        "Audited internal API access across 12 applications and services and proposed a common standard for authenticating requests between services."
       ]
     },
     {
@@ -53,16 +55,12 @@
       "website": "https://www.pixieset.com",
       "startDate": "2023-01-17",
       "endDate": "2026-03-22",
-      "summary": "[Pixieset](https://www.pixieset.com) is an all-in-one platform empowering photographers with tools for business management, from photo delivery and print sales to web services, contracts, and payment collection.\n\nAs Tech Lead of the Platform Team, I drove high-impact initiatives in photo processing, billing, identity systems, and high-volume email operations. I ensured secure and cost-efficient AWS infrastructure, led project strategy, and spearheaded R&D to support innovation.",
+      "summary": "I led the Platform team that built and operated shared services for photographers. I planned releases with product teams and coached engineers on system design and testing.",
       "highlights": [
-        "Led scaling of photo processing for billions of images with high efficiency and reliability",
-        "Maintained and improved billing and authentication systems to improve reliability and user experience",
-        "Overhauled the emailing system in charge of the delivery of millions of emails monthly",
-        "Streamlined AWS infrastructure for scalability, security, and cost optimization",
-        "Built strong stakeholder relationships, clearly communicating progress and addressing risks",
-        "Initiated project studies, proof of concepts, and R&D to drive forward-looking solutions",
-        "Cultivated team alignment with project deadlines, fostering high performance and morale",
-        "Mentored team members in code design and testability, fostering best practices and a collaborative growth culture"
+        "Scaled photo processing to support billions of images. During the search rollout, our team processed up to 100,000 photos per minute while indexing existing galleries.",
+        "Rebuilt the email delivery pipeline to handle millions of messages per month and keep delivery history in sync across applications.",
+        "Introduced batch publishing and tuned Amazon SQS queues to increase throughput for photo search.",
+        "Set delivery targets and added alerts for lower-priority email so the team could detect backlogs."
       ]
     },
     {
@@ -71,13 +69,11 @@
       "website": "https://www.tld-group.com",
       "startDate": "2016-06-20",
       "endDate": "2023-01-13",
-      "summary": "[TLD Group](https://www.tld-group.com) is a global leader in aviation ground support equipment design and service.\n\nAs Tech Lead, I guided a critical migration of TLD's highly complex intranet from legacy PHP to Symfony, ensuring compatibility with PHP 7 and 8 and integrating with the company’s ERP. I directed an international team across time zones, recruited top talent, and led ERP modernization, ensuring seamless portal integration for our new Infor LN system.",
+      "summary": "I hired and led an international engineering team at [TLD Group](https://www.tld-group.com), a manufacturer of airport ground support equipment. We modernized the company intranet while replacing the ERP system it depended on.",
       "highlights": [
-        "Led an international engineering team through ERP modernization and large-scale legacy code migration",
-        "Established SDLC practices, CI/CD pipelines, and code review standards across the team",
-        "Designed migration strategy for a 1M-line procedural PHP codebase moving to Symfony",
-        "Directed integration strategy for the transition from on-prem Baan IV to cloud-based Infor LN",
-        "Collaborated with SensioLabs consultants to guide Symfony architecture and migration strategy"
+        "Designed a migration plan for one million lines of procedural PHP, working with SensioLabs to introduce Symfony and support PHP 7 and 8.",
+        "Led the integration of the intranet with Infor LN as TLD moved from its on-premises Baan IV system to the cloud.",
+        "Introduced CI/CD pipelines and shared code review standards across the team."
       ]
     },
     {
@@ -86,69 +82,55 @@
       "website": "https://www.apodispharma.com",
       "startDate": "2014-09-01",
       "endDate": "2016-06-20",
-      "summary": "Apodis Pharma delivers advanced B2B services for over 1,000 French pharmacies.\n\nI led a 10-person team in developing a Symfony-based custom store solution for pharmacies, fully compliant with the [Pharma-ML XML standard](https://www.csrp.fr/documentation/pharma-ml). The system included sophisticated discount and cost calculations and analytics for pharmacy sales data, supporting Apodis in raising €7 million in funding.",
+      "summary": "I led a 10-person team building a Symfony commerce and analytics platform for a network of more than 1,000 French pharmacies. The product helped Apodis raise €7 million.",
       "highlights": [
-        "Led a 10-person engineering team building Symfony-based commerce and analytics systems for pharmacy customers",
-        "Designed data analytics capabilities that surfaced actionable pharmacy sales insights and profit optimization opportunities",
-        "Delivered data-driven product capabilities that supported Apodis in securing €7M in funding"
+        "Built an ordering system that calculated costs and discounts and supported the [Pharma-ML XML standard](https://www.csrp.fr/documentation/pharma-ml).",
+        "Developed sales analytics that helped pharmacies identify opportunities to improve margins."
       ]
+    },
+    {
+      "company": "University of Tours and Notre-Dame La Riche",
+      "position": "Lecturer",
+      "startDate": "2012-09-01",
+      "endDate": "2015-09-01",
+      "summary": "Designed courses in web development and graphic design and taught more than 500 hours a year in Tours, France.",
+      "highlights": []
     },
     {
       "company": "Itch",
       "position": "Founder",
       "startDate": "2008-09-01",
       "endDate": "2013-09-01",
-      "summary": "Founded Itch, providing web development and graphic design services to a diverse client base.\n\nGrew a successful freelance business by honing both technical and client relationship skills, delivering high-quality solutions tailored to each client’s needs.",
-      "highlights": [
-        "Founded and operated a freelance web development and design business serving a diverse client base",
-        "Managed end-to-end delivery across sales, client relationships, accounting, design, and implementation",
-        "Adapted services and technical direction across changing web platform expectations"
-      ]
-    },
-    {
-      "company": "University and College",
-      "position": "Lecturer",
-      "startDate": "2012-09-01",
-      "endDate": "2015-09-01",
-      "summary": "Lectured on graphic design and web technologies at [University of Tours, France](https://www.univ-tours.fr/) and a [private college](https://notredamelariche.fr/index.html), with over 500 hours per year alongside my full-time role.",
-      "highlights": [
-        "Designed and delivered curriculum in graphic design and web technologies for 500+ teaching hours per year",
-        "Translated professional software and design experience into practical instruction for students"
-      ]
+      "summary": "Founded a web development and graphic design business. Managed sales and client relationships, designed and built websites, and handled billing.",
+      "highlights": []
     },
     {
       "company": "Théâtre Nouvel Olympia",
       "position": "Public Relations Assistant",
       "startDate": "2004-03-01",
       "endDate": "2008-09-01",
-      "summary": "[Théâtre Nouvel Olympia](https://cdntours.fr) is a public theater focused on contemporary performances.\n\nSupported the public relations department in roles from data analysis to ticket management, creating cost-effective solutions and helping promote the theater’s offerings to a diverse audience.",
-      "highlights": [
-        "Created practical software and data workflows to support ticketing, analysis, and public relations operations",
-        "Coordinated across public relations, ticket management, analysis, and audience support responsibilities",
-        "Built operational judgment and communication skills in a public cultural institution"
-      ]
+      "summary": "Built tools to manage ticket sales and analyze attendance for a [public theater](https://cdntours.fr) in Tours, France.",
+      "highlights": []
     }
   ],
   "volunteer": [
     {
       "organization": "GLAMF",
-      "position": "Local Presidency, National Bureau, and Secretariat",
+      "position": "Volunteer Leadership",
+      "websiteOnly": true,
       "url": "https://www.gl-amf.fr",
       "startDate": "2010-02-17",
       "endDate": "2018-12-31",
-      "summary": "Led local and national initiatives, fostering community involvement and personal development.",
-      "highlights": [
-        "Directed a local group, focusing on community building and philosophical research",
-        "Managed a national association with over 15,000 members, strengthening leadership skills"
-      ]
+      "summary": "Served as local chapter president and held national governance and secretariat responsibilities within an association of over 15,000 members.",
+      "highlights": []
     },
     {
       "organization": "Les Petites Sœurs des Pauvres",
-      "position": "Community Support for Christmas Eve",
+      "position": "Christmas Eve Volunteer",
       "url": "https://petitessoeursdespauvres.org",
       "startDate": "2012-12-24",
       "endDate": "2012-12-25",
-      "summary": "Supported isolated, vulnerable individuals by providing company and conversation on Christmas Eve.",
+      "summary": "I spent Christmas Eve with people who would otherwise have been alone.",
       "highlights": []
     }
   ],
@@ -156,11 +138,11 @@
     {
       "institution": "DotGo",
       "area": "Paris",
-      "studyType": "DotGo Conferences",
+      "studyType": "Go programming workshop",
       "startDate": "2017-11-06",
       "endDate": "2017-11-07",
       "courses": [
-        "Workshop with William Kennedy from Ardan Labs"
+        "Led by William Kennedy of Ardan Labs"
       ]
     },
     {
@@ -170,8 +152,8 @@
       "startDate": "2017-10-01",
       "endDate": "2017-10-25",
       "courses": [
-        "Full course by Todd McLeod",
-        "Certificate on [Udemy](https://ude.my/UC-AEL49E62)"
+        "Taught by Todd McLeod",
+        "[Course certificate](https://ude.my/UC-AEL49E62)"
       ]
     }
   ],
@@ -188,126 +170,113 @@
       "name": "Self-Managed Systems (Autonomic Computing)",
       "publisher": "Vancouver PHP Meetup",
       "releaseDate": "2026-05-07",
-      "summary": "Presented a technical talk on applying autonomic computing concepts to self-managed systems that monitor, adapt, and recover with less manual intervention."
+      "summary": "Explained how software can monitor its own behavior, adapt to changing conditions, and recover from failures with less human intervention."
     }
   ],
   "skills": [
     {
-      "name": "Development",
-      "level": "Senior",
+      "name": "Architecture",
       "keywords": [
-        "PHP",
-        "Symfony",
-        "Laravel",
-        "API Platform",
-        "JavaScript",
-        "React",
-        "Python",
-        "Go",
-        "HTML5",
-        "CSS3",
-        "Sass"
+        "Distributed systems",
+        "event-driven architecture",
+        "API design",
+        "legacy modernization"
       ]
     },
     {
-      "name": "Database",
-      "level": "Practitioner",
+      "name": "Technical leadership",
+      "keywords": [
+        "Architecture reviews",
+        "cross-team planning",
+        "technical proposals",
+        "mentoring tech leads"
+      ]
+    },
+    {
+      "name": "AI & agentic engineering",
+      "keywords": [
+        "Codex",
+        "GitLab Duo flows",
+        "Model Context Protocol (MCP)",
+        "Amazon Bedrock",
+        "prompt evaluation"
+      ]
+    },
+    {
+      "name": "Languages & frameworks",
+      "keywords": [
+        "PHP (Symfony, Laravel, API Platform)",
+        "Go",
+        "Python",
+        "TypeScript",
+        "React"
+      ]
+    },
+    {
+      "name": "Cloud & messaging",
+      "keywords": [
+        "Lambda",
+        "EC2",
+        "ECS",
+        "S3",
+        "RDS",
+        "SQS",
+        "SNS",
+        "EventBridge",
+        "Cloudflare Workers"
+      ]
+    },
+    {
+      "name": "Data & search",
       "keywords": [
         "MySQL",
         "PostgreSQL",
-        "SQL Server",
-        "Elasticsearch",
-        "MongoDB",
-        "Redis"
+        "Redis",
+        "Elasticsearch"
+      ]
+    },
+    {
+      "name": "Infrastructure & delivery",
+      "keywords": [
+        "AWS CDK",
+        "CloudFormation",
+        "Docker",
+        "Ansible",
+        "GitLab CI/CD",
+        "feature flags"
+      ]
+    },
+    {
+      "name": "Observability",
+      "keywords": [
+        "OpenTelemetry",
+        "Grafana",
+        "CloudWatch",
+        "distributed tracing",
+        "performance profiling"
       ]
     },
     {
       "name": "Testing",
-      "level": "Advanced",
       "keywords": [
         "PHPUnit",
-        "Postman/Bruno",
-        "Behat",
-        "Blackfire",
-        "Panther",
-        "Jest"
-      ]
-    },
-    {
-      "name": "AWS",
-      "level": "Advanced",
-      "keywords": [
-        "CloudFormation",
-        "CDK",
-        "EC2",
-        "S3",
-        "Lambda",
-        "RDS",
-        "SQS/SNS",
-        "CloudWatch",
-        "API Gateway"
-      ]
-    },
-    {
-      "name": "Best Practices",
-      "level": "Advocate",
-      "keywords": [
-        "SOLID",
-        "DRY",
-        "KISS",
-        "Twelve-Factor App",
-        "TDD / BDD"
-      ]
-    },
-    {
-      "name": "DevOps",
-      "level": "Advanced",
-      "keywords": [
-        "GitLab CI",
-        "Continuous Delivery",
-        "Feature Flags",
-        "Docker"
-      ]
-    },
-    {
-      "name": "System Administration",
-      "level": "Administrator",
-      "keywords": [
-        "Ansible",
-        "Bash"
-      ]
-    },
-    {
-      "name": "Project Leadership",
-      "level": "Leader",
-      "keywords": [
-        "Agile",
-        "Scrum",
-        "Jira",
-        "Notion"
-      ]
-    },
-    {
-      "name": "Design",
-      "level": "Veteran",
-      "keywords": [
-        "Photoshop",
-        "Illustrator",
-        "InDesign"
+        "Playwright",
+        "unit and integration testing",
+        "end-to-end testing"
       ]
     }
   ],
   "languages": [
     {
-      "language": "English 🇨🇦",
+      "language": "English",
       "fluency": "Fluent"
     },
     {
-      "language": "French 🇫🇷",
+      "language": "French",
       "fluency": "Native speaker"
     },
     {
-      "language": "German 🇩🇪",
+      "language": "German",
       "fluency": "Beginner"
     }
   ],
@@ -315,17 +284,17 @@
     {
       "name": "Travel ✈️",
       "keywords": [
-        "USA 🇺🇸",
-        "Spain 🇪🇸",
-        "Portugal 🇵🇹",
-        "Scotland 🇬🇧",
-        "Netherlands 🇳🇱",
-        "Germany 🇩🇪",
-        "Denmark 🇩🇰",
-        "Canada 🇨🇦",
-        "Croatia 🇭🇷",
-        "South Africa 🇿🇦",
-        "Mexico 🇲🇽"
+        "USA",
+        "Spain",
+        "Portugal",
+        "Scotland",
+        "Netherlands",
+        "Germany",
+        "Denmark",
+        "Canada",
+        "Croatia",
+        "South Africa",
+        "Mexico"
       ]
     },
     {
