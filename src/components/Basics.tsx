@@ -60,7 +60,7 @@ export function Basics({
         <div className="channels">
           {phone && <a href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a>}
           <a href={`mailto:${email}`}>{email}</a>
-          <a href={website}>{new URL(website).hostname}</a>
+          <a href={website}>{website}</a>
         </div>
         <div className="profiles">
           {profiles.map(({ network, url }) => {

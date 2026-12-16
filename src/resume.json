@@ -5,7 +5,7 @@
     "label": "Staff Engineer",
     "email": "c@rlephilip.pe",
     "website": "https://ca.rlephilip.pe",
-    "summary": "I set technical direction for three Platform teams at Pixieset and mentor their tech leads. My 15+ years in software engineering include modernizing a million-line PHP application and scaling photo processing to billions of images. Today I design distributed systems on AWS and build AI agent workflows for issue triage and code review.",
+    "summary": "I set technical direction for three Platform teams at Pixieset and mentor every engineer across those teams, including the tech leads. My 15+ years in software engineering include modernizing a million-line PHP application and scaling photo processing to billions of images. Today I design distributed systems on AWS and build AI agent workflows for issue triage and code review.",
     "location": {
       "city": "Calgary",
       "countryCode": "CA",
@@ -177,7 +177,7 @@
         "Architecture reviews",
         "cross-team planning",
         "technical proposals",
-        "mentoring tech leads"
+        "mentoring engineers and tech leads"
       ]
     },
     {
@@ -265,19 +265,13 @@
   ],
   "interests": [
     {
-      "name": "Travel ✈️",
+      "name": "Fitness 💪",
       "keywords": [
-        "USA",
-        "Spain",
-        "Portugal",
-        "Scotland",
-        "Netherlands",
-        "Germany",
-        "Denmark",
-        "Canada",
-        "Croatia",
-        "South Africa",
-        "Mexico"
+        "50k Burning Man ultramarathon 🔥",
+        "Marathon 🏃🏻‍♂️",
+        "Ironman 🏊🏻‍♂️🚴🏻‍♂️🏃🏻‍♂️",
+        "Weight lifting 🏋️‍♂️",
+        "Calisthenics"
       ]
     },
     {
@@ -292,12 +286,7 @@
     },
     {
       "name": "Burning Man 🔥",
-      "keywords": [
-        "Black Rock Desert 🏜️",
-        "Nevada 🌄",
-        "Festival 🎉",
-        "10 editions"
-      ]
+      "keywords": ["Nevada 🌄", "Art 🖼️", "Festival 🎉", "10 editions"]
     }
   ],
   "references": [
