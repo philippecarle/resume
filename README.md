@@ -1,6 +1,6 @@
 # Philippe Carle’s résumé
 
-Edit [src/resume.json](src/resume.json) to update the résumé. React renders the document to static HTML at build time. The only browser script controls the theme. Vite bundles the CSS and fonts. Playwright prints the application version in Chromium.
+Edit [src/resume.json](src/resume.json) to update the résumé. React renders the document to static HTML at build time. The only browser script controls the theme. Vite bundles the CSS and fonts. Playwright prints the public and application PDFs in Chromium.
 
 ## Local setup
 
@@ -12,29 +12,29 @@ make init
 make run
 ```
 
-Open [localhost:3000](http://127.0.0.1:3000). Stop the dev server with Ctrl+C. Use `make build` to generate both outputs.
+Open [localhost:3000](http://127.0.0.1:3000). The development server generates the public PDF when you click **Download PDF**. Stop the server with Ctrl+C.
 
 | Command       | Purpose                                                   |
 | ------------- | --------------------------------------------------------- |
-| `make web`    | Build the public site in `build/` without a browser       |
-| `make build`  | Build the site and print `artifacts/resume.pdf`           |
+| `make web`    | Build the public site and `build/resume.pdf`              |
+| `make build`  | Build the website and both PDFs                           |
 | `make test`   | Run Vitest unit tests                                     |
 | `make check`  | Check formatting, types, tests, web layout and PDF output |
 | `make links`  | Build the website and check its outbound links            |
 | `make format` | Format source files and résumé data                       |
-| `make docker` | Build both outputs in an optional Linux container         |
+| `make docker` | Build the website and both PDFs in a Linux container      |
 
 After installation, `pnpm validate` checks the source against the typed schema. The schema covers this project's JSON Resume fields, including the `websiteOnly` extension. Validation also runs when rendering either profile.
 
 ## Public and application profiles
 
-Publish only `build/`. The website works without JavaScript. The website and link previews use the local [portrait](public/portrait.png). Replace this image to refresh it. The portrait and volunteer roles marked `websiteOnly` are hidden when printing from the site. The application build filters them out before rendering and keeps the intermediate HTML in memory.
+Publish only `build/`. The website and link previews use the local [portrait](public/portrait.png). Both PDFs omit the portrait and volunteer roles marked `websiteOnly`. The intermediate print HTML stays in memory.
 
-The public data excludes the phone number, street address and postal code. To include a phone number in the application PDF, set `RESUME_PHONE` in the ignored `.env.local` file or your environment. For example, use `RESUME_PHONE="+1 403 555 0100"`. Leave it unset for a PDF without a phone number. Keep `artifacts/` private.
+The [public PDF](https://ca.rlephilip.pe/resume.pdf) excludes the phone number, street address and postal code. The local application PDF at `artifacts/resume.pdf` includes the phone number when `RESUME_PHONE` is set in the ignored `.env.local` file or your environment. Keep `artifacts/` private.
 
 ## Publishing
 
-Push to `master` to publish [ca.rlephilip.pe](https://ca.rlephilip.pe). The [workflow](.github/workflows/resume.yml) checks the résumé and links before uploading only `build/` to GitHub Pages. Pull requests and other branches run checks without publishing. Keep the Pages source set to GitHub Actions and the custom domain set to `ca.rlephilip.pe` in this repository.
+Push to `master` to publish [ca.rlephilip.pe](https://ca.rlephilip.pe). Once the checks pass, the [workflow](.github/workflows/resume.yml) uploads `build/resume.pdf` as a standalone `resume.pdf` artifact and deploys `build/` to GitHub Pages. Pull requests and other branches run checks without publishing. Keep the Pages source set to GitHub Actions and the custom domain set to `ca.rlephilip.pe` in this repository.
 
 ## Verification
 

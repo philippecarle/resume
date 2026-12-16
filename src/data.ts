@@ -77,17 +77,18 @@ export const schema = z.strictObject({
 });
 
 export const resume = schema.parse(raw);
-export type Profile = "website" | "application";
+export type Profile = "website" | "public-pdf" | "application";
 
 export function forProfile(profile: Profile, phone?: string) {
-  const application = profile === "application";
+  const website = profile === "website";
   return {
     ...resume,
     basics: {
       ...resume.basics,
-      picture: application ? undefined : "./portrait.png",
+      picture: website ? "./portrait.png" : undefined,
+      pdfUrl: website ? "./resume.pdf" : undefined,
       phone:
-        application && phone
+        profile === "application" && phone
           ? z
               .string()
               .regex(/^\+?[\d ().-]{7,25}$/)
@@ -95,7 +96,7 @@ export function forProfile(profile: Profile, phone?: string) {
           : undefined,
     },
     volunteer: resume.volunteer.filter(
-      (entry) => !application || !entry.websiteOnly,
+      (entry) => website || !entry.websiteOnly,
     ),
   };
 }

@@ -22,13 +22,13 @@ format: install ## Format source and data
 test: install ## Run unit tests
 	$(PNPM) test
 
-run: install ## Start local development on port 3000 (Ctrl+C to stop)
+run: browser ## Start local development on port 3000 (Ctrl+C to stop)
 	$(PNPM) start
 
-web: install ## Generate the public site only
+web: browser ## Generate the public site with its downloadable PDF
 	$(PNPM) build:web
 
-build: browser ## Generate the site and application PDF
+build: browser ## Generate the public site and both PDFs
 	$(PNPM) build
 
 check: browser ## Run all offline checks and build both versions

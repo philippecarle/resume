@@ -11,7 +11,7 @@
     "start": "vite --host 127.0.0.1 --port 3000",
     "validate": "node scripts/validate.ts",
     "typecheck": "tsc --noEmit",
-    "build:web": "vite build",
+    "build:web": "vite build && node scripts/print.ts --public-only",
     "build": "vite build && node scripts/print.ts",
     "test": "vitest run",
     "test:watch": "vitest",

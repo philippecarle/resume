@@ -6,10 +6,13 @@ import { Resume } from "./Resume.tsx";
 
 const phone = "+1 403 555 0100";
 const website = forProfile("website", phone);
+const publicPdf = forProfile("public-pdf", phone);
 const application = forProfile("application", phone);
 
 test("contact and volunteer details are filtered before rendering", () => {
   expect(JSON.stringify(website)).not.toContain(phone);
+  expect(JSON.stringify(publicPdf)).not.toContain(phone);
+  expect(publicPdf.volunteer).toEqual(application.volunteer);
   expect(website.volunteer.some((role) => role.websiteOnly)).toBe(true);
   expect(application.volunteer).toEqual(
     resume.volunteer.filter((role) => !role.websiteOnly),
@@ -26,7 +29,15 @@ test("the static HTML includes the résumé without client-side rendering", () =
   expect(html).not.toContain("tel:");
   expect(html).not.toContain("gravatar");
   expect(html).toContain('src="./portrait.png"');
+  expect(html).toContain('href="./resume.pdf"');
   expect(html).toContain('<a href="https://pixieset.com/">Pixieset</a>');
+});
+
+test("the public PDF excludes contact numbers, the portrait and website-only content", () => {
+  const html = renderToStaticMarkup(<Resume data={publicPdf} />);
+  expect(html).toContain(resume.basics.email);
+  expect(html).toContain("Christmas Eve Volunteer");
+  expect(html).not.toMatch(/tel:|portrait\.png|GLAMF|Download PDF/);
 });
 
 test("the application version excludes online-only entries from its markup", () => {

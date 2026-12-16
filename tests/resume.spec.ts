@@ -7,9 +7,9 @@ import { resume } from "../src/data.ts";
 const phone = loadEnv("application", process.cwd(), "RESUME_").RESUME_PHONE;
 test("public build contains no private contact data or application documents", async () => {
   const files = await readdir("build", { recursive: true });
-  expect(
-    files.some((path) => path.endsWith(".pdf") || path.endsWith(".map")),
-  ).toBe(false);
+  expect(files.filter((path) => /\.(pdf|map)$/i.test(path))).toEqual([
+    "resume.pdf",
+  ]);
   for (const file of files.filter((name) =>
     /\.(html|css|js|json)$/.test(name),
   )) {
@@ -22,26 +22,42 @@ test("public build contains no private contact data or application documents", a
   }
 });
 
-test("the application PDF is two searchable A4 pages", async () => {
-  const pages = await readPdf(await readFile("artifacts/resume.pdf"));
-  expect(pages).toHaveLength(2);
-  for (const page of pages) {
-    expect(Math.abs(page.width - 595)).toBeLessThan(1);
-    expect(Math.abs(page.height - 842)).toBeLessThan(1);
-  }
-  const text = pages.map((p) => p.text).join(" ");
-  expect(pages[0].text).toContain("Staff Engineer - Pixieset");
-  expect(pages[1].text).toContain("References");
-  expect(text).toContain(resume.basics.email);
-  expect(text).toContain("$10,000");
-  expect(text).toContain("Christmas Eve Volunteer");
-  expect(text).not.toContain("GLAMF");
-  expect(text).not.toContain("Volunteer Leadership");
-  if (phone) expect(text.includes(phone)).toBe(true);
-  for (const { position, company } of resume.work)
-    expect(text).toContain(position + " - " + company);
-  for (const group of resume.skills) expect(text).toContain(group.name);
-});
+for (const [profile, path] of [
+  ["public", "build/resume.pdf"],
+  ["application", "artifacts/resume.pdf"],
+] as const) {
+  test(`the ${profile} PDF has two searchable A4 pages and the right contact details`, async () => {
+    const pages = await readPdf(await readFile(path));
+    expect(pages).toHaveLength(2);
+    for (const page of pages) {
+      expect(Math.abs(page.width - 595)).toBeLessThan(1);
+      expect(Math.abs(page.height - 842)).toBeLessThan(1);
+    }
+    const text = pages.map((p) => p.text).join(" ");
+    expect(pages[0].text).toContain("Staff Engineer - Pixieset");
+    expect(pages[1].text).toContain("References");
+    expect(text).toContain(resume.basics.email);
+    expect(text).toContain("$10,000");
+    expect(text).toContain("Christmas Eve Volunteer");
+    expect(text).not.toContain("GLAMF");
+    expect(text).not.toContain("Volunteer Leadership");
+    expect(text).not.toContain("Download PDF");
+    const links = pages.flatMap((page) => page.links);
+    expect(links).toContain(`mailto:${resume.basics.email}`);
+    const includePhone = profile === "application" && Boolean(phone);
+    expect(links.some((url) => url.startsWith("tel:"))).toBe(includePhone);
+    if (phone) {
+      expect(text.includes(phone)).toBe(includePhone);
+      if (!includePhone)
+        expect(text.replace(/\D/g, "").includes(phone.replace(/\D/g, ""))).toBe(
+          false,
+        );
+    }
+    for (const { position, company } of resume.work)
+      expect(text).toContain(position + " - " + company);
+    for (const group of resume.skills) expect(text).toContain(group.name);
+  });
+}
 
 test("content and links work with JavaScript disabled", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
@@ -67,8 +83,20 @@ test("content and links work with JavaScript disabled", async ({ browser }) => {
     resume.skills.map((s) => s.name),
   );
   await expect(page.locator("#theme")).toBeHidden();
+  const link = page.getByRole("link", { name: "Download PDF" });
+  await expect(link).toHaveAttribute("href", "./resume.pdf");
+  const downloading = page.waitForEvent("download");
+  await link.click();
+  const file = await downloading;
+  expect(file.suggestedFilename()).toBe("Philippe-Carle-Resume.pdf");
+  expect(
+    (await readFile(await file.path())).equals(
+      await readFile("build/resume.pdf"),
+    ),
+  ).toBe(true);
   await expect(page.getByText("- GLAMF")).toBeVisible();
   await page.emulateMedia({ media: "print" });
+  await expect(link).toBeHidden();
   await expect(portrait).toBeHidden();
   await expect(page.getByText("- GLAMF")).toBeHidden();
   await expect(page.getByText(/Christmas Eve Volunteer/)).toBeVisible();

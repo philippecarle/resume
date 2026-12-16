@@ -14,7 +14,11 @@ export async function readPdf(bytes: Uint8Array) {
         .replace(/\s+/g, " ")
         .trim();
       const { width, height } = page.getViewport({ scale: 1 });
-      pages.push({ text, width, height });
+      const annotations = await page.getAnnotations();
+      const links: string[] = annotations.flatMap(
+        ({ url, unsafeUrl }) => url || unsafeUrl || [],
+      );
+      pages.push({ text, width, height, links });
     }
     return pages;
   } finally {

@@ -1,4 +1,5 @@
 import {
+  FaDownload,
   FaGithub,
   FaLinkedin,
   FaGlobe,
@@ -24,17 +25,28 @@ export function Basics({
     basics;
   return (
     <header id="basics">
-      <button
-        id="theme"
-        type="button"
-        aria-label="Toggle dark mode"
-        aria-pressed="false"
-        hidden
-      >
-        <FaMoon aria-hidden="true" />
-        <FaArrowRight aria-hidden="true" />
-        <FaSun aria-hidden="true" />
-      </button>
+      {basics.pdfUrl && (
+        <div className="tools website-only">
+          <a
+            className="download"
+            href={basics.pdfUrl}
+            download="Philippe-Carle-Resume.pdf"
+          >
+            <FaDownload aria-hidden="true" /> Download PDF
+          </a>
+          <button
+            id="theme"
+            type="button"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            hidden
+          >
+            <FaMoon aria-hidden="true" />
+            <FaArrowRight aria-hidden="true" />
+            <FaSun aria-hidden="true" />
+          </button>
+        </div>
+      )}
       <div className="contact">
         <div className="identity">
           {basics.picture && (
