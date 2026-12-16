@@ -3,14 +3,10 @@
   "basics": {
     "name": "Philippe CARLE",
     "label": "Staff Engineer",
-    "picture": "https://gravatar.com/userimage/108274017/3875ffe6816363696d20a2203346a6f5.jpeg?size=1024",
     "email": "c@rlephilip.pe",
-    "phone": "+1 368 999 9923",
     "website": "https://ca.rlephilip.pe",
     "summary": "I set technical direction for three Platform teams at Pixieset and mentor their tech leads. My 15+ years in software engineering include modernizing a million-line PHP application and scaling photo processing to billions of images. Today I design distributed systems on AWS and build AI agent workflows for issue triage and code review.",
     "location": {
-      "address": "2131 16 St SW",
-      "postalCode": "T2T 4E5",
       "city": "Calgary",
       "countryCode": "CA",
       "region": "AB"
@@ -25,11 +21,6 @@
         "network": "LinkedIn",
         "username": "philcarle",
         "url": "https://www.linkedin.com/in/philcarle"
-      },
-      {
-        "network": "Stack Overflow",
-        "username": "philippecarle",
-        "url": "https://stackoverflow.com/cv/philippecarle"
       }
     ]
   },
@@ -37,9 +28,9 @@
     {
       "company": "Pixieset",
       "position": "Staff Engineer",
-      "website": "https://www.pixieset.com",
+      "website": "https://pixieset.com/",
       "startDate": "2026-03-23",
-      "summary": "I lead design reviews and plan projects across [Pixieset](https://www.pixieset.com)’s photo infrastructure, email and notification services, identity, and billing. After my promotion, I guided the handover to my successor as Platform Tech Lead.",
+      "summary": "I lead design reviews and plan projects across [Pixieset](https://pixieset.com/)’s photo infrastructure, email and notification services, identity, and billing. After my promotion, I guided the handover to my successor as Platform Tech Lead.",
       "highlights": [
         "Led the rollout of multi-user data synchronization across all products in two sprints. The identity team maintains one shared library while product teams run their own infrastructure.",
         "Cut email rendering time by 98% and saved an estimated $10,000 a year by moving MJML rendering to AWS Lambda. CPU usage on EC2 workers fell from 20–90% to about 5%.",
@@ -52,7 +43,7 @@
     {
       "company": "Pixieset",
       "position": "Tech Lead",
-      "website": "https://www.pixieset.com",
+      "website": "https://pixieset.com/",
       "startDate": "2023-01-17",
       "endDate": "2026-03-22",
       "summary": "I led the Platform team that built and operated shared services for photographers. I planned releases with product teams and coached engineers on system design and testing.",
@@ -84,7 +75,7 @@
       "endDate": "2016-06-20",
       "summary": "I led a 10-person team building a Symfony commerce and analytics platform for a network of more than 1,000 French pharmacies. The product helped Apodis raise €7 million.",
       "highlights": [
-        "Built an ordering system that calculated costs and discounts and supported the [Pharma-ML XML standard](https://www.csrp.fr/documentation/pharma-ml).",
+        "Built an ordering system that calculated costs and discounts and supported the Pharma-ML XML standard.",
         "Developed sales analytics that helped pharmacies identify opportunities to improve margins."
       ]
     },
@@ -141,9 +132,7 @@
       "studyType": "Go programming workshop",
       "startDate": "2017-11-06",
       "endDate": "2017-11-07",
-      "courses": [
-        "Led by William Kennedy of Ardan Labs"
-      ]
+      "courses": ["Led by William Kennedy of Ardan Labs"]
     },
     {
       "institution": "Udemy",
@@ -153,7 +142,7 @@
       "endDate": "2017-10-25",
       "courses": [
         "Taught by Todd McLeod",
-        "[Course certificate](https://ude.my/UC-AEL49E62)"
+        "[Course certificate](https://www.udemy.com/certificate/UC-AEL49E62/)"
       ]
     }
   ],
@@ -161,8 +150,7 @@
     {
       "name": "Certified ScrumMaster®",
       "date": "2022-02-16",
-      "issuer": "Scrum Alliance",
-      "url": "https://bcert.me/smcrpglft"
+      "issuer": "Scrum Alliance"
     }
   ],
   "publications": [
@@ -228,12 +216,7 @@
     },
     {
       "name": "Data & search",
-      "keywords": [
-        "MySQL",
-        "PostgreSQL",
-        "Redis",
-        "Elasticsearch"
-      ]
+      "keywords": ["MySQL", "PostgreSQL", "Redis", "Elasticsearch"]
     },
     {
       "name": "Infrastructure & delivery",

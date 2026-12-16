@@ -1,29 +1,18 @@
 services:
   resume:
-    image: node:22
-    working_dir: /usr/app
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
+    init: true
+    working_dir: /app
     volumes:
-      - .:/usr/app
-      - resume_node_modules:/usr/app/node_modules
-    ports:
-      - "3000:3000"
-
-  json-utils:
-    build: docker/json-utils
-    volumes:
-      - .:/usr/app/
-
-  printer:
-    image: browserless/chrome
-    volumes:
-      - ./build:/usr/src/app/workspace/resume:rw
-
-  nginx:
-    image: nginx
-    volumes:
-      - ./build:/usr/share/nginx/html:readonly
-    ports:
-      - "8001:80"
-
-volumes:
-  resume_node_modules:
+      - .:/app
+      - /app/node_modules
+      - /app/.pnpm-store
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        npm install --global "$(node -p 'require("./package.json").packageManager')"
+        pnpm install --frozen-lockfile
+        exec pnpm "$$@"
+      - resume
+    command: ["build"]

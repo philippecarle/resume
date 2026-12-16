@@ -1,0 +1,83 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { expect, test } from "vitest";
+import { forProfile, resume, schema } from "./data.ts";
+import { period } from "./components/Experience.tsx";
+import { Resume } from "./Resume.tsx";
+
+const phone = "+1 403 555 0100";
+const website = forProfile("website", phone);
+const application = forProfile("application", phone);
+
+test("contact and volunteer details are filtered before rendering", () => {
+  expect(JSON.stringify(website)).not.toContain(phone);
+  expect(website.volunteer.some((role) => role.websiteOnly)).toBe(true);
+  expect(application.volunteer).toEqual(
+    resume.volunteer.filter((role) => !role.websiteOnly),
+  );
+  expect(application.basics.phone).toBe(phone);
+  expect(forProfile("application").basics.phone).toBeUndefined();
+});
+
+test("the static HTML includes the résumé without client-side rendering", () => {
+  const html = renderToStaticMarkup(<Resume data={website} />);
+  expect(html).toContain(resume.basics.name);
+  expect(html).toContain(`mailto:${resume.basics.email}`);
+  expect(html).toContain("Volunteer Leadership");
+  expect(html).not.toContain("tel:");
+  expect(html).not.toContain("gravatar");
+  expect(html).toContain('src="./portrait.png"');
+  expect(html).toContain('<a href="https://pixieset.com/">Pixieset</a>');
+});
+
+test("the application version excludes online-only entries from its markup", () => {
+  const html = renderToStaticMarkup(<Resume data={application} />);
+  expect(html).not.toContain("GLAMF");
+  expect(html).not.toContain("portrait.png");
+  expect(html).toContain("Christmas Eve Volunteer");
+  expect(html).toContain('href="tel:+14035550100"');
+});
+
+test("skill order does not depend on keyword count", () => {
+  const skills = [
+    { name: "First group", keywords: ["One"] },
+    { name: "Second group", keywords: ["Two", "Three"] },
+  ];
+  const html = renderToStaticMarkup(<Resume data={{ ...website, skills }} />);
+  expect(html).toMatch(/First group.*Second group.*Two, Three/s);
+});
+
+test("periods use UTC dates, collapse equal months and show ongoing work", () => {
+  expect(period({ startDate: "2026-03-01" })).toBe("March 2026 - Present");
+  expect(
+    period({ startDate: "2017-11-06", endDate: "2017-11-07" }, "short"),
+  ).toBe("Nov 2017");
+  expect(period({ startDate: "2023-01-17", endDate: "2026-03-22" })).toBe(
+    "January 2023 - March 2026",
+  );
+});
+
+test.each([
+  { startDate: "2026-02-30" },
+  { startDate: "2026-03-01", endDate: "2025-06-01" },
+  { highlights: undefined },
+  { company: " " },
+  { website: "bad url" },
+])("validation rejects a malformed role %j", (fields) => {
+  expect(
+    schema.safeParse({ ...resume, work: [{ ...resume.work[0], ...fields }] })
+      .success,
+  ).toBe(false);
+});
+
+test("private contact data cannot be added to the public source", () => {
+  const { basics } = resume;
+  for (const extra of [
+    { phone },
+    { location: { ...basics.location, address: "Example" } },
+    { location: { ...basics.location, postalCode: "Example" } },
+  ]) {
+    expect(
+      schema.safeParse({ ...resume, basics: { ...basics, ...extra } }).success,
+    ).toBe(false);
+  }
+});

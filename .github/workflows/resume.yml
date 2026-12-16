@@ -1,0 +1,25 @@
+name: Résumé
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    env:
+      RESUME_PHONE: "+1 403 555 0100"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install pinned tools
+        run: |
+          npm install --global "$(node -p 'require("./package.json").packageManager')"
+          pnpm install --frozen-lockfile
+      - name: Check formatting, types, tests, website and application PDF
+        run: pnpm check
+      - name: Verify published links
+        run: pnpm check:links
