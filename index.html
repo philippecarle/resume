@@ -1,9 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#1c111e" />
+    <script>
+      // Restore an explicit light preference before the first paint.
+      try {
+        if (localStorage.getItem("dark-mode") === "off") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch {
+        // Keep the default when storage is unavailable.
+      }
+    </script>
     <meta
       name="description"
       content="Philippe Carle, Staff Engineer in Calgary, Canada. Distributed systems, platform architecture, technical leadership and AI agent workflows."
@@ -30,5 +40,6 @@
   <body>
     <!--resume-->
     <script type="module" src="/src/theme.ts"></script>
+    <script type="module" src="/src/particles.ts"></script>
   </body>
 </html>

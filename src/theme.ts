@@ -1,29 +1,22 @@
 const toggle = document.querySelector<HTMLButtonElement>("#theme")!;
-const systemTheme = matchMedia("(prefers-color-scheme: dark)");
-const key = "dark-mode";
-let preference: boolean | undefined;
+const root = document.documentElement;
+const themeColor = document.querySelector<HTMLMetaElement>(
+  'meta[name="theme-color"]',
+)!;
 
-try {
-  const saved = localStorage.getItem(key);
-  if (saved === "on" || saved === "off") preference = saved === "on";
-} catch {
-  // Storage can be disabled. The button still works for this visit.
-}
-
-function applyTheme() {
-  const dark = preference ?? systemTheme.matches;
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
+function applyTheme(dark: boolean) {
+  root.dataset.theme = dark ? "dark" : "light";
+  themeColor.content = dark ? "#1c111e" : "#fff2f8";
   toggle.setAttribute("aria-pressed", String(dark));
 }
 
-applyTheme();
+applyTheme(root.dataset.theme === "dark");
 toggle.hidden = false;
-systemTheme.addEventListener("change", applyTheme);
 toggle.addEventListener("click", () => {
-  preference = !(preference ?? systemTheme.matches);
-  applyTheme();
+  const dark = root.dataset.theme !== "dark";
+  applyTheme(dark);
   try {
-    localStorage.setItem(key, preference ? "on" : "off");
+    localStorage.setItem("dark-mode", dark ? "on" : "off");
   } catch {
     // Keep the in-memory preference.
   }

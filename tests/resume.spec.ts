@@ -83,6 +83,9 @@ test("content and links work with JavaScript disabled", async ({ browser }) => {
     resume.skills.map((s) => s.name),
   );
   await expect(page.locator("#theme")).toBeHidden();
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  await expect(page.locator(".particles")).toBeHidden();
+  await expect(page.locator(".art")).toHaveCSS("background-image", /url\(/);
   const link = page.getByRole("link", { name: "Download PDF" });
   await expect(link).toHaveAttribute("href", "./resume.pdf");
   const downloading = page.waitForEvent("download");
@@ -103,21 +106,72 @@ test("content and links work with JavaScript disabled", async ({ browser }) => {
   await page.close();
 });
 
-test("theme follows the system and respects a saved override", async ({
+test("dark mode is the default and the visitor's choice persists", async ({
   page,
 }) => {
+  await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
   const toggle = page.getByRole("button", { name: "Toggle dark mode" });
-  await expect(toggle).toHaveAttribute("aria-pressed", "false");
-  await page.emulateMedia({ colorScheme: "dark" });
+  const root = page.locator("html");
+  await expect(root).toHaveAttribute("data-theme", "dark");
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await toggle.press("Enter");
-  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(root).toHaveAttribute("data-theme", "light");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await toggle.click();
+  await page.reload();
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the particle network can pause and switches to a still for reduced motion and print", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const reveal = page.getByRole("button", {
+    name: "Reveal initials in the particles",
+  });
+  const pause = page.getByRole("button", { name: "Pause animation" });
+  const art = page.locator(".art");
+  if (
+    await page.evaluate(
+      () => !!document.createElement("canvas").getContext("webgl2"),
+    )
+  ) {
+    await expect(reveal).toBeVisible();
+    await pause.click();
+    const play = page.getByRole("button", { name: "Play animation" });
+    await expect(play).toBeVisible();
+    const canvas = art.locator("canvas");
+    await expect(canvas).toHaveCSS("pointer-events", "none");
+    for (const width of [390, 1200]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await canvas.boundingBox()).toMatchObject({ x: 0, y: 0, width });
+      await page.locator(".channels a").first().click({ trial: true });
+    }
+    const frozen = await canvas.screenshot();
+    expect((await canvas.screenshot()).equals(frozen)).toBe(true);
+    await reveal.press("Enter");
+    expect((await canvas.screenshot()).equals(frozen)).toBe(false);
+    await play.click();
+    await expect(pause).toBeVisible();
+  }
+  await page.emulateMedia({ media: "print" });
+  await expect(reveal).toBeHidden();
+  await expect(pause).toBeHidden();
+  await expect(art).toHaveCSS("background-image", /url\(/);
+  await page.emulateMedia({ media: "screen", reducedMotion: "reduce" });
+  await expect(reveal).toBeHidden();
+  await expect(pause).toBeHidden();
+  await expect(art).toHaveCSS("background-image", /url\(/);
 });
 
 test("the layout fits desktop, tablet and phone screens", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   for (const width of [1440, 1200, 992, 820, 768, 390, 320]) {

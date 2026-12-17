@@ -30,6 +30,7 @@ export function Experience({ role }: { role: Role }) {
   const company = "company" in role ? role.company : role.organization;
   return (
     <article
+      data-current={role.endDate ? undefined : true}
       className={
         "websiteOnly" in role && role.websiteOnly
           ? "experience website-only"
