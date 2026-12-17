@@ -2,10 +2,10 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/master/schema.json",
   "basics": {
     "name": "Philippe CARLE",
-    "label": "Staff Engineer",
+    "label": "Staff Engineer — Platform Architecture & Technical Strategy",
     "email": "c@rlephilip.pe",
     "website": "https://ca.rlephilip.pe",
-    "summary": "I set technical direction for three Platform teams at Pixieset and mentor every engineer across those teams, including the tech leads. My 15+ years in software engineering include modernizing a million-line PHP application and scaling photo processing to billions of images. Today I design distributed systems on AWS and build AI agent workflows for issue triage and code review.",
+    "summary": "Staff Software Engineer with 15+ years of experience designing scalable distributed systems, modernizing complex software platforms, and leading engineering organizations. At Pixieset, I drive technical direction across three platform teams responsible for photo infrastructure, identity, billing, and communications. I specialize in translating business objectives into technical strategy, evolving legacy architectures, and developing engineering leaders.\n\nMy experience spans systems operating at billion-image scale, cloud infrastructure, international team leadership, and AI-driven engineering workflows.",
     "location": {
       "city": "Calgary",
       "countryCode": "CA",
@@ -30,14 +30,16 @@
       "position": "Staff Engineer",
       "website": "https://pixieset.com/",
       "startDate": "2026-03-23",
-      "summary": "I lead design reviews and plan projects across [Pixieset](https://pixieset.com/)’s photo infrastructure, email and notification services, identity, and billing. After my promotion, I guided the handover to my successor as Platform Tech Lead.",
+      "summary": "I shape the platform roadmap at [Pixieset](https://pixieset.com/) and mentor **15 engineers**, including the tech leads. Our work spans **15 products** and **10 shared libraries** used across all applications. I coached my successor as Platform Tech Lead.",
       "highlights": [
-        "Led the rollout of multi-user data synchronization across all products in two sprints. The identity team maintains one shared library while product teams run their own infrastructure.",
-        "Cut email rendering time by 98% and saved an estimated $10,000 a year by moving MJML rendering to AWS Lambda. CPU usage on EC2 workers fell from 20–90% to about 5%.",
-        "Led the design of a phased migration to refocus a legacy service on notifications. Built a country lookup service on Cloudflare Workers and proposed extracting PDF generation and help center search next.",
-        "Designed a dedicated worker to move Stripe billing out of the legacy gallery application and prototyped event delivery through Amazon EventBridge.",
-        "Introduced Supervisor for background workers in new services and standardized tracing with OpenTelemetry. Engineers can now follow messages through Amazon SNS and SQS in Grafana.",
-        "Audited internal API access across 12 applications and services and proposed a common standard for authenticating requests between services."
+        "Led a **two-sprint rollout** of multi-user data synchronization across all products. The identity team maintains one shared library while product teams retain control of their infrastructure.",
+        "Proposed moving Stripe billing out of the legacy codebase app in stages to protect checkout during API upgrades. Prototyped the first billing worker for the handling of **12 webhook event types** using Amazon EventBridge.",
+        "Designed a push notification pipeline that separates database polling from delivery. The team used Amazon SQS to scale delivery workers independently while preserving message order for each user.",
+        "Cut email rendering time by **98%** and saved an estimated **$10,000 a year** by moving to AWS Lambda. CPU usage on EC2 workers fell from 20–90% to about 5%.",
+        "Planned a phased migration to refocus a legacy service on notifications by extracting some serverless microservices (CloudFlare workers, AWS Lambda), migrate it to Laravel, and modernize with an event-oriented architecture.",
+        "Defined a common strategy for service-to-service authentication after auditing API access across **12 applications and services**.",
+        "Set standards for background workers and OpenTelemetry tracing so teams can follow messages across SNS and SQS in Grafana.",
+        "Built AI agent workflows to help engineers triage issues and review code."
       ]
     },
     {
@@ -46,12 +48,11 @@
       "website": "https://pixieset.com/",
       "startDate": "2023-01-17",
       "endDate": "2026-03-22",
-      "summary": "I led the Platform team that built and operated shared services for photographers. I planned releases with product teams and coached engineers on system design and testing.",
+      "summary": "I led the Platform team, planned releases with product teams and coached engineers on system design and testing.",
       "highlights": [
-        "Scaled photo processing to support billions of images. During the search rollout, our team processed up to 100,000 photos per minute while indexing existing galleries.",
-        "Rebuilt the email delivery pipeline to handle millions of messages per month and keep delivery history in sync across applications.",
-        "Introduced batch publishing and tuned Amazon SQS queues to increase throughput for photo search.",
-        "Set delivery targets and added alerts for lower-priority email so the team could detect backlogs."
+        "Scaled photo processing to support billions of images. We batched messages and tuned Amazon SQS queues and our Postgres Aurora Cluster for photo search, processing up to **100,000 photos per minute**.",
+        "Rebuilt Pixieset’s email system from the ground up. The new shared service handles **millions of messages per month** and keeps delivery history in sync across applications.",
+        "Expanded email observability with metrics and alerts that helped engineers track deliverability trends and investigate declines."
       ]
     },
     {
@@ -60,9 +61,9 @@
       "website": "https://www.tld-group.com",
       "startDate": "2016-06-20",
       "endDate": "2023-01-13",
-      "summary": "I hired and led an international engineering team at [TLD Group](https://www.tld-group.com), a manufacturer of airport ground support equipment. We modernized the company intranet while replacing the ERP system it depended on.",
+      "summary": "I hired and led an international engineering team at [TLD Group](https://www.tld-group.com), a manufacturer of airport ground support equipment. We continued delivering features and fixes daily while modernizing the company intranet and replacing the ERP system it depended on.",
       "highlights": [
-        "Designed a migration plan for one million lines of procedural PHP, working with SensioLabs to introduce Symfony and support PHP 7 and 8.",
+        "Designed a migration plan for **one million lines of procedural PHP**, working with SensioLabs to introduce Symfony and support PHP 7 and 8.",
         "Led the integration of the intranet with Infor LN as TLD moved from its on-premises Baan IV system to the cloud.",
         "Introduced CI/CD pipelines and shared code review standards across the team."
       ]
@@ -73,7 +74,7 @@
       "website": "https://www.apodispharma.com",
       "startDate": "2014-09-01",
       "endDate": "2016-06-20",
-      "summary": "I led a 10-person team building a Symfony commerce and analytics platform for a network of more than 1,000 French pharmacies. The product helped Apodis raise €7 million.",
+      "summary": "I led a 10-person team building a Symfony commerce and analytics platform for a network of more than **1,000 French pharmacies**. The product helped Apodis raise **€7 million**.",
       "highlights": [
         "Built an ordering system that calculated costs and discounts and supported the Pharma-ML XML standard.",
         "Developed sales analytics that helped pharmacies identify opportunities to improve margins."
@@ -94,14 +95,6 @@
       "endDate": "2013-09-01",
       "summary": "Founded a web development and graphic design business. Managed sales and client relationships, designed and built websites, and handled billing.",
       "highlights": []
-    },
-    {
-      "company": "Théâtre Nouvel Olympia",
-      "position": "Public Relations Assistant",
-      "startDate": "2004-03-01",
-      "endDate": "2008-09-01",
-      "summary": "Built tools to manage ticket sales and analyze attendance for a [public theater](https://cdntours.fr) in Tours, France.",
-      "highlights": []
     }
   ],
   "volunteer": [
@@ -114,15 +107,6 @@
       "endDate": "2018-12-31",
       "summary": "Served as local chapter president and held national governance and secretariat responsibilities within an association of over 15,000 members.",
       "highlights": []
-    },
-    {
-      "organization": "Les Petites Sœurs des Pauvres",
-      "position": "Christmas Eve Volunteer",
-      "url": "https://petitessoeursdespauvres.org",
-      "startDate": "2012-12-24",
-      "endDate": "2012-12-25",
-      "summary": "I spent Christmas Eve with people who would otherwise have been alone.",
-      "highlights": []
     }
   ],
   "education": [
@@ -133,17 +117,6 @@
       "startDate": "2017-11-06",
       "endDate": "2017-11-07",
       "courses": ["Led by William Kennedy of Ardan Labs"]
-    },
-    {
-      "institution": "Udemy",
-      "area": "Online",
-      "studyType": "Golang, Learn how to code",
-      "startDate": "2017-10-01",
-      "endDate": "2017-10-25",
-      "courses": [
-        "Taught by Todd McLeod",
-        "[Course certificate](https://www.udemy.com/certificate/UC-AEL49E62/)"
-      ]
     }
   ],
   "certificates": [
@@ -174,10 +147,10 @@
     {
       "name": "Technical leadership",
       "keywords": [
+        "Technical roadmaps",
         "Architecture reviews",
-        "cross-team planning",
-        "technical proposals",
-        "mentoring engineers and tech leads"
+        "Cross-team planning",
+        "Mentoring engineers and tech leads"
       ]
     },
     {

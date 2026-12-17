@@ -98,6 +98,7 @@ export function forProfile(profile: Profile, phone?: string) {
     volunteer: resume.volunteer.filter(
       (entry) => website || !entry.websiteOnly,
     ),
+    references: website ? resume.references : [],
   };
 }
 

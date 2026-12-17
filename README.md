@@ -30,7 +30,7 @@ After installation, `pnpm validate` checks the source against the typed schema. 
 
 ## Public and application profiles
 
-Publish only `build/`. The website and link previews use the local [portrait](public/portrait.png). Both PDFs omit the portrait and volunteer roles marked `websiteOnly`. The intermediate print HTML stays in memory.
+Publish only `build/`. The website and link previews use the local [portrait](public/portrait.png). Both PDFs and browser printouts omit the portrait, professional testimonials (`references`) and volunteer roles marked `websiteOnly`. The intermediate print HTML stays in memory.
 
 The [public PDF](https://ca.rlephilip.pe/resume.pdf) excludes the phone number, street address and postal code. The local application PDF at `artifacts/resume.pdf` includes the phone number when `RESUME_PHONE` is set in the ignored `.env.local` file or your environment. Keep `artifacts/` private.
 

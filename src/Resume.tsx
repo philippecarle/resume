@@ -7,14 +7,16 @@ import { date, period, Experience } from "./components/Experience.tsx";
 function Section({
   id,
   title,
+  websiteOnly,
   children,
 }: {
   id: string;
   title: string;
+  websiteOnly?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section id={id}>
+    <section id={id} className={websiteOnly ? "website-only" : undefined}>
       <h2>{title}</h2>
       {children}
     </section>
@@ -85,7 +87,11 @@ export function Resume({ data }: { data: ResumeData }) {
         <div className="columns">
           <div>
             {data.volunteer.length > 0 && (
-              <Section id="volunteer" title="Volunteering">
+              <Section
+                id="volunteer"
+                title="Volunteering"
+                websiteOnly={data.volunteer.every((role) => role.websiteOnly)}
+              >
                 {data.volunteer.map((role) => (
                   <Experience role={role} key={role.organization} />
                 ))}
@@ -124,16 +130,18 @@ export function Resume({ data }: { data: ResumeData }) {
             ))}
           </Section>
         </div>
-        <Section id="references" title="References">
-          {data.references.map(({ name, reference }) => (
-            <figure key={name}>
-              <blockquote>
-                <Markdown>{reference}</Markdown>
-              </blockquote>
-              <figcaption>{name}</figcaption>
-            </figure>
-          ))}
-        </Section>
+        {data.references.length > 0 && (
+          <Section id="references" title="References" websiteOnly>
+            {data.references.map(({ name, reference }) => (
+              <figure key={name}>
+                <blockquote>
+                  <Markdown>{reference}</Markdown>
+                </blockquote>
+                <figcaption>{name}</figcaption>
+              </figure>
+            ))}
+          </Section>
+        )}
       </main>
     </>
   );

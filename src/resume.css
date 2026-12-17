@@ -326,9 +326,12 @@ a:hover {
 }
 .identity p {
   margin-top: 0.25rem;
-  font-size: 1.75rem;
+  font-size: clamp(1.125rem, 2vw, 1.625rem);
   font-weight: 600;
+  line-height: 1.25;
   width: fit-content;
+  max-width: 18em;
+  text-wrap: balance;
   color: var(--accent);
 }
 @media screen and (forced-colors: none) {
@@ -417,6 +420,9 @@ a:hover {
   font-size: 1.125rem;
   line-height: 1.6;
 }
+#summary p + p {
+  margin-top: 0.5em;
+}
 p {
   text-wrap: pretty;
 }
@@ -493,6 +499,10 @@ article h3 {
 }
 .experience li::marker {
   color: var(--accent);
+}
+.experience strong {
+  font-weight: 600;
+  color: var(--ink);
 }
 .experience li + li {
   margin-top: 0.5em;
@@ -641,7 +651,7 @@ figcaption::before {
     font-size: min(9.25vw, 3.6rem);
   }
   .identity p {
-    font-size: 1.4rem;
+    font-size: clamp(1rem, 4.6vw, 1.375rem);
   }
   #languages {
     margin: 1.4rem 0 1.15rem;
@@ -692,12 +702,17 @@ figcaption::before {
     print-color-adjust: exact;
     width: 992px;
     padding: 0 6px;
-    font-size: 0.95rem;
-    line-height: 1.45;
+    font-size: 1.0625rem;
+    line-height: 1.4;
     font-variant-ligatures: none;
   }
   .website-only {
     display: none !important;
+  }
+  .website-only + section {
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
   }
   .masthead {
     grid-template-columns: auto 1fr auto;
@@ -724,7 +739,7 @@ figcaption::before {
     font-size: 1.2rem;
   }
   .identity p {
-    font-size: 1.6rem;
+    font-size: 1.25rem;
   }
   #languages {
     margin: 1rem 0;
@@ -754,7 +769,6 @@ figcaption::before {
     break-after: avoid;
   }
   article,
-  figure,
   #skills dl > div,
   #interests,
   #certificates,

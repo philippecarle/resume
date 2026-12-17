@@ -26,6 +26,8 @@ test("the static HTML includes the résumé without client-side rendering", () =
   expect(html).toContain(resume.basics.name);
   expect(html).toContain(`mailto:${resume.basics.email}`);
   expect(html).toContain("Volunteer Leadership");
+  expect(html).toContain('id="references"');
+  for (const { name } of resume.references) expect(html).toContain(name);
   expect(html).not.toContain("tel:");
   expect(html).not.toContain("gravatar");
   expect(html).toContain('src="./portrait.png"');
@@ -36,17 +38,25 @@ test("the static HTML includes the résumé without client-side rendering", () =
 test("the public PDF excludes contact numbers, the portrait and website-only content", () => {
   const html = renderToStaticMarkup(<Resume data={publicPdf} />);
   expect(html).toContain(resume.basics.email);
-  expect(html).toContain("Christmas Eve Volunteer");
-  expect(html).not.toMatch(/tel:|portrait\.png|GLAMF|Download PDF/);
+  expect(html).not.toMatch(/tel:|portrait\.png|Download PDF/);
 });
 
-test("the application version excludes online-only entries from its markup", () => {
+test("the application version includes the private phone link", () => {
   const html = renderToStaticMarkup(<Resume data={application} />);
-  expect(html).not.toContain("GLAMF");
   expect(html).not.toContain("portrait.png");
-  expect(html).toContain("Christmas Eve Volunteer");
   expect(html).toContain('href="tel:+14035550100"');
 });
+
+test.each(["public-pdf", "application"] as const)(
+  "%s omits testimonials and website-only roles",
+  (profile) => {
+    const data = forProfile(profile);
+    expect(data.references).toEqual([]);
+    const html = renderToStaticMarkup(<Resume data={data} />);
+    expect(html).not.toMatch(/id="references"|<blockquote|GLAMF/);
+    if (!data.volunteer.length) expect(html).not.toContain('id="volunteer"');
+  },
+);
 
 test("skill order does not depend on keyword count", () => {
   const skills = [

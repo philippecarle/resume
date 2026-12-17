@@ -34,11 +34,19 @@ for (const [profile, path] of [
       expect(Math.abs(page.height - 842)).toBeLessThan(1);
     }
     const text = pages.map((p) => p.text).join(" ");
+    expect(pages[0].text).toContain(resume.basics.label);
     expect(pages[0].text).toContain("Staff Engineer - Pixieset");
-    expect(pages[1].text).toContain("References");
+    expect(pages[0].text).toContain("Tech Lead - Pixieset");
+    expect(pages[0].text).toContain("15 engineers");
+    expect(pages[0].text).toContain("15 products");
+    expect(pages[0].text).toContain("10 shared libraries");
+    expect(pages[1].text).toContain("Lead Developer - Apodis Pharma");
     expect(text).toContain(resume.basics.email);
     expect(text).toContain("$10,000");
-    expect(text).toContain("Christmas Eve Volunteer");
+    expect(text).not.toContain("References");
+    for (const { name } of resume.references) expect(text).not.toContain(name);
+    if (resume.volunteer.every((role) => role.websiteOnly))
+      expect(text).not.toContain("Volunteering");
     expect(text).not.toContain("GLAMF");
     expect(text).not.toContain("Volunteer Leadership");
     expect(text).not.toContain("Download PDF");
@@ -98,11 +106,16 @@ test("content and links work with JavaScript disabled", async ({ browser }) => {
     ),
   ).toBe(true);
   await expect(page.getByText("- GLAMF")).toBeVisible();
+  await expect(page.locator("#references figcaption")).toHaveText(
+    resume.references.map(({ name }) => name),
+  );
   await page.emulateMedia({ media: "print" });
   await expect(link).toBeHidden();
   await expect(portrait).toBeHidden();
   await expect(page.getByText("- GLAMF")).toBeHidden();
-  await expect(page.getByText(/Christmas Eve Volunteer/)).toBeVisible();
+  if (resume.volunteer.every((role) => role.websiteOnly))
+    await expect(page.locator("#volunteer")).toBeHidden();
+  await expect(page.locator("#references")).toBeHidden();
   await page.close();
 });
 
