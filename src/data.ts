@@ -45,14 +45,6 @@ export const schema = z.strictObject({
       websiteOnly: z.boolean().optional(),
     }),
   ),
-  education: z.array(
-    period.safeExtend({
-      institution: text,
-      area: text,
-      studyType: text,
-      courses: z.array(text),
-    }),
-  ),
   certificates: z.array(
     z.object({
       name: text,

@@ -431,8 +431,7 @@ p {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: var(--gap);
 }
-.columns,
-#references,
+main > *,
 section + section,
 article + article {
   border-top: 1px solid var(--rule);
@@ -708,11 +707,6 @@ figcaption::before {
   }
   .website-only {
     display: none !important;
-  }
-  .website-only + section {
-    border-top: none;
-    margin-top: 0;
-    padding-top: 0;
   }
   .masthead {
     grid-template-columns: auto 1fr auto;

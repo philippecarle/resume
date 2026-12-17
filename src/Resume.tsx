@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Markdown from "react-markdown";
 import type { Resume as ResumeData } from "./data.ts";
 import { Basics } from "./components/Basics.tsx";
-import { date, period, Experience } from "./components/Experience.tsx";
+import { date, Experience } from "./components/Experience.tsx";
 
 function Section({
   id,
@@ -84,52 +84,31 @@ export function Resume({ data }: { data: ResumeData }) {
             </Section>
           </div>
         </div>
-        <div className="columns">
-          <div>
-            {data.volunteer.length > 0 && (
-              <Section
-                id="volunteer"
-                title="Volunteering"
-                websiteOnly={data.volunteer.every((role) => role.websiteOnly)}
-              >
-                {data.volunteer.map((role) => (
-                  <Experience role={role} key={role.organization} />
-                ))}
-              </Section>
-            )}
-            <Section id="interests" title="Interests">
-              <div className="interests">
-                {data.interests.map(({ name, keywords }) => (
-                  <div key={name}>
-                    <h3>{name}</h3>
-                    <ul>
-                      {keywords.map((keyword) => (
-                        <li key={keyword}>{keyword}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </Section>
-          </div>
-          <Section id="education" title="Education">
-            {data.education.map((study) => (
-              <article key={study.studyType}>
-                <h3>
-                  {study.studyType}
-                  <br />
-                  <small>
-                    {study.institution} - {study.area} /{" "}
-                    {period(study, "short")}
-                  </small>
-                </h3>
-                {study.courses.map((course) => (
-                  <Markdown key={course}>{course}</Markdown>
-                ))}
-              </article>
+        {data.volunteer.length > 0 && (
+          <Section
+            id="volunteer"
+            title="Volunteering"
+            websiteOnly={data.volunteer.every((role) => role.websiteOnly)}
+          >
+            {data.volunteer.map((role) => (
+              <Experience role={role} key={role.organization} />
             ))}
           </Section>
-        </div>
+        )}
+        <Section id="interests" title="Interests">
+          <div className="interests">
+            {data.interests.map(({ name, keywords }) => (
+              <div key={name}>
+                <h3>{name}</h3>
+                <ul>
+                  {keywords.map((keyword) => (
+                    <li key={keyword}>{keyword}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Section>
         {data.references.length > 0 && (
           <Section id="references" title="References" websiteOnly>
             {data.references.map(({ name, reference }) => (

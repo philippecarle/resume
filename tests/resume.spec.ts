@@ -43,6 +43,7 @@ for (const [profile, path] of [
     expect(pages[1].text).toContain("Lead Developer - Apodis Pharma");
     expect(text).toContain(resume.basics.email);
     expect(text).toContain("$10,000");
+    expect(text).not.toMatch(/Education|DotGo|Go programming workshop/);
     expect(text).not.toContain("References");
     for (const { name } of resume.references) expect(text).not.toContain(name);
     if (resume.volunteer.every((role) => role.websiteOnly))
@@ -81,7 +82,6 @@ test("content and links work with JavaScript disabled", async ({ browser }) => {
     "Speaking",
     "Volunteering",
     "Interests",
-    "Education",
     "References",
   ]);
   await expect(page.locator("#experience article")).toHaveCount(
