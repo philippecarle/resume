@@ -5,6 +5,7 @@
 :root {
   --ink: #1c111e;
   --hot: #ff167a;
+  --title-gradient: linear-gradient(99deg, #ba0c40, #bc0065 57%, #9509bc);
   --spectrum: linear-gradient(
     125deg,
     #ffb618,
@@ -32,6 +33,7 @@
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
+    --title-gradient: linear-gradient(99deg, #ffb45a, #ff75b4 50%, #e985ff);
     --ink: #fff7fc;
     --text: #e5dbe5;
     --paper: #170f19;
@@ -330,14 +332,22 @@ a:hover {
   color: var(--accent);
 }
 @media screen and (forced-colors: none) {
+  .organization,
+  .identity p {
+    background-image: var(--title-gradient);
+    background-clip: text;
+    color: transparent;
+  }
+  .organization {
+    font-weight: 600;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
   .identity {
     isolation: isolate;
   }
   .identity p {
     position: relative;
-    background: linear-gradient(99deg, #ba0c40, #bc0065 57%, #9509bc);
-    background-clip: text;
-    color: transparent;
   }
   .identity p::before {
     content: "";
@@ -348,9 +358,6 @@ a:hover {
     opacity: 0.72;
     filter: blur(0.32em);
     pointer-events: none;
-  }
-  [data-theme="dark"] .identity p {
-    background-image: linear-gradient(99deg, #ffb45a, #ff75b4 50%, #e985ff);
   }
 }
 .location,
@@ -473,7 +480,7 @@ article h3 {
 .role h3 {
   margin: 0;
 }
-.role span {
+.role > span {
   white-space: nowrap;
   color: var(--muted);
   font-size: 0.9em;

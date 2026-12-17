@@ -27,7 +27,7 @@ export function period(
 type Role = Resume["work"][number] | Resume["volunteer"][number];
 
 export function Experience({ role }: { role: Role }) {
-  const company = "company" in role ? role.company : role.organization;
+  const organization = "company" in role ? role.company : role.organization;
   return (
     <article
       data-current={role.endDate ? undefined : true}
@@ -39,7 +39,10 @@ export function Experience({ role }: { role: Role }) {
     >
       <div className="role">
         <h3>
-          {role.position} <small>- {company}</small>
+          {role.position}{" "}
+          <small>
+            - <span className="organization">{organization}</span>
+          </small>
         </h3>
         <span>{period(role)}</span>
       </div>
