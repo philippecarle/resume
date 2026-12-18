@@ -28,6 +28,16 @@ export function Basics({
     basics;
   return (
     <header id="basics">
+      {basics.repositoryUrl && (
+        <div className="ribbon website-only">
+          <a
+            href={basics.repositoryUrl}
+            aria-label="See on GitHub – résumé source code"
+          >
+            See on <FaGithub aria-hidden="true" />
+          </a>
+        </div>
+      )}
       <div className="masthead">
         {basics.pdfUrl && (
           <div className="tools website-only">

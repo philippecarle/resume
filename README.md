@@ -16,15 +16,16 @@ make run
 
 Open [localhost:3000](http://127.0.0.1:3000). The development server generates the public PDF when you click **Download PDF**. Stop the server with Ctrl+C.
 
-| Command       | Purpose                                                   |
-| ------------- | --------------------------------------------------------- |
-| `make web`    | Build the public site and `build/resume.pdf`              |
-| `make build`  | Build the website and both PDFs                           |
-| `make test`   | Run Vitest unit tests                                     |
-| `make check`  | Check formatting, types, tests, web layout and PDF output |
-| `make links`  | Build the website and check its outbound links            |
-| `make format` | Format source files and résumé data                       |
-| `make docker` | Build the website and both PDFs in a Linux container      |
+| Command          | Purpose                                                    |
+| ---------------- | ---------------------------------------------------------- |
+| `make web`       | Build the public site and `build/resume.pdf`               |
+| `make build`     | Build the website and both PDFs                            |
+| `make test`      | Run Vitest unit tests                                      |
+| `make check`     | Check formatting, types, tests, web layout and PDF output  |
+| `make snapshots` | Refresh local and Linux screenshots, then run `make check` |
+| `make links`     | Build the website and check its outbound links             |
+| `make format`    | Format source files and résumé data                        |
+| `make docker`    | Build the website and both PDFs in a Linux container       |
 
 After installation, `pnpm validate` checks the source against the typed schema. The schema covers this project's JSON Resume fields, including the `websiteOnly` extension. Validation also runs when rendering either profile.
 
@@ -42,12 +43,12 @@ Push to `master` to publish [ca.rlephilip.pe](https://ca.rlephilip.pe). Once the
 
 GitHub Actions runs checks for pushes and pull requests with a fictional phone number. The PDF tests verify two searchable A4 pages, work history, skills and contact visibility. The browser tests cover a JavaScript-free visit, dark mode, seven viewport widths and two visual baselines. The link check fails for broken destinations and warns when sites block automated requests or are temporarily unavailable.
 
-After intentional visual changes, review the screenshots before updating the baselines. Rebuild the site and PDF first.
+For intentional visual changes, start Docker and use this command before committing.
 
 ```sh
-make build
-pnpm exec playwright test --update-snapshots
-docker compose run --rm resume exec playwright test --update-snapshots
+make snapshots
 ```
 
-The second command updates the current platform. The container produces the Linux baselines used by CI. Keep the Playwright package and the image tags in Compose and GitHub Actions at the same version.
+This rebuilds the site and both PDFs, updates the screenshots for your platform and Linux CI, then runs the local checks. Review the changed images in `tests/snapshots/` and commit them with your changes. Use `make check` when you only want to verify the existing baselines.
+
+Keep the Playwright package and the image tags in Compose and GitHub Actions at the same version.

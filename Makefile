@@ -1,4 +1,4 @@
-.PHONY: help init install browser format test run build web check links docker stop pnpm yarn
+.PHONY: help init install browser format test run build web check snapshots links docker stop pnpm yarn
 
 PNPM := $(shell command -v pnpm >/dev/null && echo pnpm || echo "corepack pnpm")
 
@@ -32,6 +32,11 @@ build: browser ## Generate the public site and both PDFs
 	$(PNPM) build
 
 check: browser ## Run all offline checks and build both versions
+	$(PNPM) check
+
+snapshots: build ## Refresh local and Linux screenshots, then run all offline checks
+	$(PNPM) exec playwright test --update-snapshots
+	docker compose run --rm resume exec playwright test --update-snapshots
 	$(PNPM) check
 
 links: web ## Check external links in the public site

@@ -5,6 +5,8 @@ import { readPdf } from "../scripts/pdf.ts";
 import { resume } from "../src/data.ts";
 
 const phone = loadEnv("application", process.cwd(), "RESUME_").RESUME_PHONE;
+const repositoryUrl = "https://github.com/philippecarle/resume";
+
 test("public build contains no private contact data or application documents", async () => {
   const files = await readdir("build", { recursive: true });
   expect(files.filter((path) => /\.(pdf|map)$/i.test(path))).toEqual([
@@ -53,6 +55,7 @@ for (const [profile, path] of [
     expect(text).not.toContain("Download PDF");
     const links = pages.flatMap((page) => page.links);
     expect(links).toContain(`mailto:${resume.basics.email}`);
+    expect(links).not.toContain(repositoryUrl);
     const includePhone = profile === "application" && Boolean(phone);
     expect(links.some((url) => url.startsWith("tel:"))).toBe(includePhone);
     if (phone) {
@@ -94,6 +97,9 @@ test("content and links work with JavaScript disabled", async ({ browser }) => {
   await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
   await expect(page.locator(".particles")).toBeHidden();
   await expect(page.locator(".art")).toHaveCSS("background-image", /url\(/);
+  const ribbon = page.getByRole("link", { name: /See on GitHub/ });
+  await expect(ribbon).toBeVisible();
+  await expect(ribbon).toHaveAttribute("href", repositoryUrl);
   const link = page.getByRole("link", { name: "Download PDF" });
   await expect(link).toHaveAttribute("href", "./resume.pdf");
   const downloading = page.waitForEvent("download");
@@ -110,6 +116,7 @@ test("content and links work with JavaScript disabled", async ({ browser }) => {
     resume.references.map(({ name }) => name),
   );
   await page.emulateMedia({ media: "print" });
+  await expect(ribbon).toBeHidden();
   await expect(link).toBeHidden();
   await expect(portrait).toBeHidden();
   await expect(page.getByText("- GLAMF")).toBeHidden();
@@ -117,6 +124,31 @@ test("content and links work with JavaScript disabled", async ({ browser }) => {
     await expect(page.locator("#volunteer")).toBeHidden();
   await expect(page.locator("#references")).toBeHidden();
   await page.close();
+});
+
+test("web links open in new tabs and leave the résumé open", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/");
+  const resumeUrl = page.url();
+  const links = page.locator('a[href^="http"]');
+  await expect(links.first()).toBeVisible();
+  // Intercept destination tabs so this check also runs offline.
+  await context.route("**/*", (route) =>
+    route.fulfill({ contentType: "text/html", body: "Destination" }),
+  );
+  for (const link of await links.all()) {
+    const url = await link.evaluate((a: HTMLAnchorElement) => a.href);
+    const [tab] = await Promise.all([
+      page.waitForEvent("popup", { timeout: 5000 }),
+      link.click(),
+    ]);
+    await expect(tab).toHaveURL(url);
+    expect(await tab.evaluate(() => window.opener === null)).toBe(true);
+    await tab.close();
+  }
+  await expect(page).toHaveURL(resumeUrl);
 });
 
 test("dark mode is the default and the visitor's choice persists", async ({

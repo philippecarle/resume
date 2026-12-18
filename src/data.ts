@@ -79,6 +79,9 @@ export function forProfile(profile: Profile, phone?: string) {
       ...resume.basics,
       picture: website ? "./portrait.png" : undefined,
       pdfUrl: website ? "./resume.pdf" : undefined,
+      repositoryUrl: website
+        ? "https://github.com/philippecarle/resume"
+        : undefined,
       phone:
         profile === "application" && phone
           ? z

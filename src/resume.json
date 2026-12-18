@@ -2,10 +2,10 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/master/schema.json",
   "basics": {
     "name": "Philippe CARLE",
-    "label": "Staff Engineer — Platform Architecture & Technical Strategy",
+    "label": "Staff Software Engineer",
     "email": "c@rlephilip.pe",
     "website": "https://ca.rlephilip.pe",
-    "summary": "Staff Software Engineer with 15+ years of experience designing scalable distributed systems, modernizing complex software platforms, and leading engineering organizations. At Pixieset, I drive technical direction across three platform teams responsible for photo infrastructure, identity, billing, and communications. I specialize in translating business objectives into technical strategy, evolving legacy architectures, and developing engineering leaders.\n\nMy experience spans systems operating at billion-image scale, cloud infrastructure, international team leadership, and AI-driven engineering workflows.",
+    "summary": "Staff Software Engineer with 15+ years of experience designing scalable **distributed systems**, modernizing **complex software platforms**, and leading engineering organizations. At Pixieset, I drive technical direction across three platform teams responsible for photo infrastructure, identity, billing, and communications. I specialize in translating business objectives into technical strategy, evolving legacy architectures, and developing engineering leaders.\n\nMy experience spans systems operating at billion-image scale, cloud infrastructure, international team leadership, and AI-driven engineering workflows.",
     "location": {
       "city": "Calgary",
       "countryCode": "CA",
@@ -27,16 +27,16 @@
   "work": [
     {
       "company": "Pixieset",
-      "position": "Staff Engineer",
+      "position": "Platform Staff Engineer",
       "website": "https://pixieset.com/",
       "startDate": "2026-03-23",
       "summary": "I shape the platform roadmap at [Pixieset](https://pixieset.com/) and mentor **15 engineers**, including the tech leads. Our work spans **15 products** and **10 shared libraries** used across all applications. I coached my successor as Platform Tech Lead.",
       "highlights": [
         "Led a **two-sprint rollout** of multi-user data synchronization across all products. The identity team maintains one shared library while product teams retain control of their infrastructure.",
-        "Proposed moving Stripe billing out of the legacy application in stages to protect checkout during API upgrades. Prototyped the first billing worker to handle **12 webhook event types** via Amazon EventBridge.",
+        "Secured approval for an RFC to separate Stripe billing from the legacy application and protect checkout during API upgrades. The phased migration is scheduled for January 2027. Prototyped the first billing worker to handle **12 webhook event types** via Amazon EventBridge.",
         "Designed a push notification pipeline that separates database polling from delivery. The team used Amazon SQS to scale delivery workers independently while preserving message order for each user.",
         "Cut email rendering time by **98%** and saved an estimated **$10,000 a year** by moving to AWS Lambda. CPU usage on EC2 workers fell from 20–90% to about 5%.",
-        "Designed a phased strategy to modernize a legacy notification service by moving unrelated features to Cloudflare Workers and AWS Lambda, migrating the service to Laravel, and adopting an event-driven architecture.",
+        "Developed a plan to modernize a legacy notification service in stages by moving unrelated features to Cloudflare Workers and AWS Lambda, migrating the service to Laravel, and adopting an event-driven architecture.",
         "Defined a common strategy for service-to-service authentication after auditing API access across **12 applications and services**.",
         "Set standards for background workers and OpenTelemetry tracing so teams can follow messages across SNS and SQS in Grafana.",
         "Built AI agent workflows to help engineers triage issues and review code."
@@ -174,7 +174,8 @@
         "SQS",
         "SNS",
         "EventBridge",
-        "Cloudflare Workers"
+        "Cloudflare Workers",
+        "Cloudflare Security Rules"
       ]
     },
     {
@@ -188,6 +189,7 @@
         "CloudFormation",
         "Docker",
         "Ansible",
+        "Terraform",
         "GitLab CI/CD",
         "feature flags"
       ]
