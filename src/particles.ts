@@ -17,9 +17,9 @@ const vertex = `#version 300 es
 layout(location = 0) in vec2 target;
 uniform float time;
 uniform float morph;
-uniform vec3 pointer;
+uniform float initialsOffset;
 uniform vec2 viewport;
-uniform vec3 globe;
+uniform vec3 globe; // Right edge of the rings, center Y, sphere radius.
 uniform float scale;
 uniform int layer;
 uniform bool links;
@@ -47,17 +47,11 @@ vec3 spectrum(float hue) {
   return mix(color, vec3(.62,.0,.98), smoothstep(.5,.96,hue));
 }
 
-vec2 attract(vec2 p, float radius) {
-  vec2 delta = pointer.xy - p;
-  float pull = pointer.z * exp(-dot(delta,delta)/(radius*radius));
-  return p + pull * (.5*delta + .35*vec2(-delta.y, delta.x));
-}
-
 vec2 lattice(int id) {
   int row = id%rows;
   vec2 grid = vec2(float(id/rows)+.5*float(row%2)-1., float(row)-1.);
   vec2 phase = tau * vec2(random(id),random(id+8192));
-  return attract(grid*vec2(${spacing}.,viewport.y/float(rows-3)) + 16.*cos(phase) + 8.*sin(phase+time*.32), 100.);
+  return grid*vec2(${spacing}.,viewport.y/float(rows-3)) + 16.*cos(phase) + 8.*sin(phase+time*.32);
 }
 
 void background(int id) {
@@ -88,7 +82,7 @@ void orbit(int id) {
   angle += .014*sin(.6*time+lane);
   vec2 p = vec2(.2 + (.53+.21*band)*cos(angle),.71+(.19+.38*band)*sin(angle));
   p.y += (.30-.23*band)*(p.x-.2);
-  p = attract(p*viewport,100.);
+  p *= viewport;
   float pulse = pow(max(0.,cos(24.*angle+lane*35.-time*2.)),7.);
   float alpha = (.19+.20*pulse)*smoothstep(.09,.48,p.y/viewport.y)
                 * mix(.43,1.,smoothstep(350.,1080.,viewport.x));
@@ -110,6 +104,10 @@ vec3 tilt(vec3 p) {
   p.yz = rotate(.30+.06*sin(.21*time))*p.yz;
   p.xy = rotate(.395+.08*sin(.16*time))*p.xy;
   return p;
+}
+
+float ringRadius(float band) {
+  return 1.21+.054*band+.19*step(9.5,band);
 }
 
 void main() {
@@ -151,7 +149,7 @@ void main() {
   } else {
     // Nested paths in the equatorial plane, occulted by the far side of the globe.
     float band = float((id-ringStart)%${rings});
-    float r = 1.21+.054*band+.19*step(9.5,band);
+    float r = ringRadius(band);
     float angle = float((id-ringStart)/${rings})*tau/${ringDots}.+time*.52/pow(r,1.5)+.04*band;
     p = vec3(cos(angle),0.,sin(angle))*r;
     size = 1.1+.85*seed+(id%153 == 0 ? 5.8 : 0.);
@@ -165,12 +163,15 @@ void main() {
     alpha *= 1.-.88*morph;
   } else {
     float progress = smoothstep(.34*seed,.66+.34*seed,morph);
-    p.xy = mix(p.xy,target+.014*vec2(sin(time+float(id)),cos(time*.8+float(id))),progress);
+    vec2 letter = target + vec2(0.,initialsOffset);
+    p.xy = mix(p.xy,letter+.014*vec2(sin(time+float(id)),cos(time*.8+float(id))),progress);
     alpha = mix(alpha,.83,progress);
   }
   float hue = .49+.32*p.x-.37*p.y+.086*sin(4.*p.y+.25*time)+.035*p.z;
-  vec2 pos = globe.xy + p.xy*globe.z;
-  pos = mix(pos,attract(pos,globe.z*.68),.63*(1.-morph));
+  // Project the outer ring onto the x axis to keep its right edge fixed as it tilts.
+  vec3 normal = tilt(vec3(0.,1.,0.));
+  float reach = ringRadius(${rings - 1}.) * length(normal.yz);
+  vec2 pos = globe.xy + vec2(p.x-reach,p.y)*globe.z;
   gl_Position = vec4(2.*pos/viewport-1.,0.,1.);
   node = joint ? 1 : 0;
   gl_PointSize = max(1.,size*(.78+.34*depth)*scale*pow(globe.z/111.,.68))*(joint ? 3. : 1.);
@@ -207,13 +208,14 @@ function monogram(initials: string) {
   for (let i = 0; i < pixels.length / 4; i++) {
     if (pixels[i * 4 + 3] > 128) filled.push(i);
   }
+  const y = (pixel: number) => (72 - Math.floor(pixel / 256)) / 95;
   const coordinates = new Float32Array(particles * 2);
   for (let i = 0; i < particles; i++) {
     const pixel = filled[Math.floor(Math.random() * filled.length)];
     coordinates[i * 2] = ((pixel % 256) - 128) / 95;
-    coordinates[i * 2 + 1] = (72 - Math.floor(pixel / 256)) / 95;
+    coordinates[i * 2 + 1] = y(pixel);
   }
-  return coordinates;
+  return { coordinates, top: y(filled[0]) };
 }
 
 function renderer(canvas: HTMLCanvasElement, reveal: HTMLButtonElement) {
@@ -236,11 +238,8 @@ function renderer(canvas: HTMLCanvasElement, reveal: HTMLButtonElement) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(
-    gl.ARRAY_BUFFER,
-    monogram(canvas.dataset.initials!),
-    gl.STATIC_DRAW,
-  );
+  const initials = monogram(canvas.dataset.initials!);
+  gl.bufferData(gl.ARRAY_BUFFER, initials.coordinates, gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   gl.enable(gl.BLEND);
@@ -251,8 +250,9 @@ function renderer(canvas: HTMLCanvasElement, reveal: HTMLButtonElement) {
     gl.ONE_MINUS_SRC_ALPHA,
   );
   const progress = gl.getUniformLocation(program, "morph");
+  const initialsOffset = gl.getUniformLocation(program, "initialsOffset");
+  const heading = document.querySelector("h1")!;
   const clock = gl.getUniformLocation(program, "time");
-  const pointer = gl.getUniformLocation(program, "pointer");
   const links = gl.getUniformLocation(program, "links");
   const scale = gl.getUniformLocation(program, "scale");
   const layer = gl.getUniformLocation(program, "layer");
@@ -269,10 +269,11 @@ function renderer(canvas: HTMLCanvasElement, reveal: HTMLButtonElement) {
 
   return {
     resize() {
-      // The overlay tracks the full header. The button anchors the globe,
-      // including when the grid moves it above the portrait on phones.
       const box = canvas.getBoundingClientRect();
       const orbit = reveal.getBoundingClientRect();
+      const name = heading.getBoundingClientRect();
+      const centerY = orbit.top + orbit.height / 2;
+      const radius = orbit.height * 0.356;
       const density = Math.min(1.65, 3200 / box.width);
       const width = Math.round(box.width * density);
       const height = Math.round(box.height * density);
@@ -283,19 +284,22 @@ function renderer(canvas: HTMLCanvasElement, reveal: HTMLButtonElement) {
       }
       gl.uniform1f(scale, density);
       gl.uniform2f(viewport, box.width, box.height);
-      gl.uniform3f(
-        globe,
-        orbit.left - box.left + orbit.width / 2,
-        box.bottom - orbit.bottom + orbit.height / 2,
-        orbit.height * 0.356,
+      gl.uniform3f(globe, orbit.right - box.left, box.bottom - centerY, radius);
+      // Barlow capitals start about a fifth of the way down the heading line.
+      // Keep the initials centered on the planet when the name is in the next row.
+      const capTop = name.top + name.height * 0.2;
+      gl.uniform1f(
+        initialsOffset,
+        name.top < orbit.bottom
+          ? (centerY - capTop) / radius - initials.top
+          : 0,
       );
       cells = (Math.ceil(box.width / spacing) + 3) * rows;
     },
-    draw(time: number, x: number, y: number, pull: number, morph: number) {
+    draw(time: number, morph: number) {
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(clock, time);
       gl.uniform1f(progress, morph);
-      gl.uniform3f(pointer, x, y, pull);
 
       gl.uniform1i(layer, 0);
       network(cells, cells * 3);
@@ -309,28 +313,20 @@ function renderer(canvas: HTMLCanvasElement, reveal: HTMLButtonElement) {
 
 function animate(canvas: HTMLCanvasElement) {
   const reveal = canvas.closest("button")!;
-  const motion = document.querySelector<HTMLButtonElement>(".motion")!;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const print = matchMedia("print");
   const masthead = canvas.closest<HTMLElement>(".masthead")!;
   let scene: ReturnType<typeof renderer>;
   let visible = false;
-  let paused = false;
   let frame = 0;
   let previous = 0;
   let time = 0;
   let revealAt = -10;
-  let x = 0,
-    y = 0,
-    pull = 0;
-  let pointerX = 0,
-    pointerY = 0,
-    strength = 0;
 
   function paint() {
     const age = time - revealAt;
     const morph = Math.max(0, Math.min(1, age, 3.6 - age));
-    scene?.draw(time, x, y, pull, morph);
+    scene?.draw(time, morph);
   }
 
   function tick(now: number) {
@@ -338,12 +334,7 @@ function animate(canvas: HTMLCanvasElement) {
     const elapsed = now - previous;
     if (elapsed < 32) return;
     previous = now;
-    const delta = Math.min(elapsed / 1000, 0.08);
-    time += delta;
-    const ease = 1 - Math.exp(-delta * 9);
-    x += (pointerX - x) * ease;
-    y += (pointerY - y) * ease;
-    pull += (strength - pull) * ease;
+    time += Math.min(elapsed / 1000, 0.08);
     paint();
   }
 
@@ -357,45 +348,21 @@ function animate(canvas: HTMLCanvasElement) {
     cancelAnimationFrame(frame);
     if (!reduce.matches && !print.matches && visible)
       scene ??= renderer(canvas, reveal);
-    reveal.hidden = motion.hidden = reduce.matches || print.matches || !scene;
+    reveal.hidden = reduce.matches || print.matches || !scene;
     if (!visible || document.hidden || reveal.hidden) return;
     resize();
-    if (!paused) {
-      previous = performance.now();
-      frame = requestAnimationFrame(tick);
-    }
+    previous = performance.now();
+    frame = requestAnimationFrame(tick);
   }
 
-  masthead.addEventListener("pointermove", (event) => {
-    if (reveal.hidden || event.pointerType === "touch") return;
-    const box = canvas.getBoundingClientRect();
-    pointerX = event.clientX - box.left;
-    pointerY = box.bottom - event.clientY;
-    strength = 0.95;
-  });
-  masthead.addEventListener("pointerleave", () => {
-    strength = 0;
-  });
   reveal.addEventListener("click", () => {
-    if (paused) {
-      revealAt = time - revealAt < 3.6 ? -10 : time - 1;
-      paint();
-    } else if (time - revealAt >= 3.6) revealAt = time;
-  });
-  motion.addEventListener("click", () => {
-    paused = !paused;
-    motion.toggleAttribute("data-paused", paused);
-    motion.setAttribute(
-      "aria-label",
-      paused ? "Play animation" : "Pause animation",
-    );
-    update();
+    if (time - revealAt >= 3.6) revealAt = time;
   });
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
     scene = undefined;
     cancelAnimationFrame(frame);
-    reveal.hidden = motion.hidden = true;
+    reveal.hidden = true;
   });
   canvas.addEventListener("webglcontextrestored", update);
   reduce.addEventListener("change", update);

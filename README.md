@@ -2,7 +2,7 @@
 
 Edit [src/resume.json](src/resume.json) to update the résumé. React renders the document to static HTML at build time. Vite bundles the CSS, fonts and browser scripts for the theme and [particle network](src/particles.ts). Playwright prints the public and application PDFs in Chromium.
 
-Move the pointer across the header to draw particles toward it. Click or tap the planet, or focus it and press Enter, to reveal the initials. The pause button freezes the animation, and rendering stops when the header is out of view. Reduced motion and browsers without WebGL 2 or JavaScript use stills of the [planet](src/particles.webp) and [background](src/orbits.webp). Print uses just the planet.
+Click or tap the rotating planet, or focus it and press Enter, to reveal the initials. Rendering stops when the header is out of view. Reduced motion and browsers without WebGL 2 or JavaScript use stills of the [planet](src/particles.webp) and [background](src/orbits.webp). Print uses just the planet.
 
 ## Local setup
 

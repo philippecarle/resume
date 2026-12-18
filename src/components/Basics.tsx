@@ -5,9 +5,7 @@ import {
   LuMail,
   LuMapPin,
   LuMoon,
-  LuPause,
   LuPhone,
-  LuPlay,
   LuSun,
 } from "react-icons/lu";
 import type { IconType } from "react-icons";
@@ -112,33 +110,22 @@ export function Basics({
         </div>
         <div className="art">
           {basics.picture && (
-            <>
-              <button
-                type="button"
-                className="particles website-only"
-                aria-label="Reveal initials in the particles"
-                hidden
-              >
-                <canvas
-                  width="784"
-                  height="560"
-                  aria-hidden="true"
-                  data-initials={name
-                    .split(/\s+/)
-                    .map((word) => word[0])
-                    .join("")}
-                />
-              </button>
-              <button
-                type="button"
-                className="motion website-only"
-                aria-label="Pause animation"
-                hidden
-              >
-                <LuPause aria-hidden="true" />
-                <LuPlay aria-hidden="true" />
-              </button>
-            </>
+            <button
+              type="button"
+              className="particles website-only"
+              aria-label="Reveal initials in the particles"
+              hidden
+            >
+              <canvas
+                width="784"
+                height="560"
+                aria-hidden="true"
+                data-initials={name
+                  .split(/\s+/)
+                  .map((word) => word[0])
+                  .join("")}
+              />
+            </button>
           )}
         </div>
       </div>

@@ -172,7 +172,7 @@ test("dark mode is the default and the visitor's choice persists", async ({
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
 });
 
-test("the particle network can pause and switches to a still for reduced motion and print", async ({
+test("the planet reveals initials and uses a still for reduced motion and print", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -180,38 +180,43 @@ test("the particle network can pause and switches to a still for reduced motion 
   const reveal = page.getByRole("button", {
     name: "Reveal initials in the particles",
   });
-  const pause = page.getByRole("button", { name: "Pause animation" });
   const art = page.locator(".art");
+  await expect(
+    page.getByRole("button", { name: /^(Pause|Play) animation$/ }),
+  ).toHaveCount(0);
   if (
     await page.evaluate(
       () => !!document.createElement("canvas").getContext("webgl2"),
     )
   ) {
     await expect(reveal).toBeVisible();
-    await pause.click();
-    const play = page.getByRole("button", { name: "Play animation" });
-    await expect(play).toBeVisible();
     const canvas = art.locator("canvas");
     await expect(canvas).toHaveCSS("pointer-events", "none");
-    for (const width of [390, 1200]) {
+    for (const width of [390, 768, 1200, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       expect(await canvas.boundingBox()).toMatchObject({ x: 0, y: 0, width });
+      const orbit = (await reveal.boundingBox())!;
+      const header = (await page.locator(".masthead").boundingBox())!;
+      expect(orbit).toEqual(await art.boundingBox());
+      expect(orbit.x + orbit.width).toBeCloseTo(header.x + header.width, 1);
       await page.locator(".channels a").first().click({ trial: true });
     }
-    const frozen = await canvas.screenshot();
-    expect((await canvas.screenshot()).equals(frozen)).toBe(true);
+    // The planet spins continuously, so two screenshots always differ.
+    const revealProgress = () =>
+      canvas.evaluate((element: HTMLCanvasElement) => {
+        const gl = element.getContext("webgl2")!;
+        const program = gl.getParameter(gl.CURRENT_PROGRAM);
+        return gl.getUniform(program, gl.getUniformLocation(program, "morph")!);
+      });
+    expect(await revealProgress()).toBe(0);
     await reveal.press("Enter");
-    expect((await canvas.screenshot()).equals(frozen)).toBe(false);
-    await play.click();
-    await expect(pause).toBeVisible();
+    await expect.poll(revealProgress).toBe(1);
   }
   await page.emulateMedia({ media: "print" });
   await expect(reveal).toBeHidden();
-  await expect(pause).toBeHidden();
   await expect(art).toHaveCSS("background-image", /url\(/);
   await page.emulateMedia({ media: "screen", reducedMotion: "reduce" });
   await expect(reveal).toBeHidden();
-  await expect(pause).toBeHidden();
   await expect(art).toHaveCSS("background-image", /url\(/);
 });
 

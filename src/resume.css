@@ -29,6 +29,12 @@
       radial-gradient(ellipse 28% 18rem at 87% 7rem, #ff00b029, transparent),
       radial-gradient(ellipse 26% 19rem at 67% 0, #ff883933, transparent),
       radial-gradient(ellipse 70% 22rem at 32% 0, #ff339918, transparent),
+      radial-gradient(ellipse 40% 14% at 0 24%, #ff445b1c, transparent),
+      radial-gradient(ellipse 46% 16% at 100% 39%, #a700e022, transparent),
+      radial-gradient(ellipse 35% 14% at 4% 55%, #ff007b18, transparent),
+      radial-gradient(ellipse 42% 12% at 0 65%, #ff88391a, transparent),
+      radial-gradient(ellipse 48% 16% at 100% 78%, #ff00b01c, transparent),
+      radial-gradient(ellipse 55% 15% at 12% 100%, #a700e020, transparent),
       var(--paper);
   }
   :root[data-theme="dark"] {
@@ -243,41 +249,17 @@ a:hover {
   grid-column: 2;
   grid-row: 1/4;
   display: grid;
-  justify-self: center;
+  justify-self: end;
   width: min(100%, 28rem);
   aspect-ratio: 1.4;
   background: url("./particles.webp") center / contain no-repeat;
 }
-.art button {
-  grid-area: 1/1;
+.particles {
+  border-radius: 20%;
   cursor: pointer;
   padding: 0;
   border: none;
   background: transparent;
-}
-.particles {
-  border-radius: 20%;
-}
-.motion {
-  place-self: end;
-  width: 2.5rem;
-  height: 2.5rem;
-  color: var(--muted);
-  border-radius: 50%;
-}
-.motion:hover {
-  color: var(--accent);
-  background: var(--tint);
-}
-.motion svg {
-  width: 0.85rem;
-  height: 0.85rem;
-  fill: currentColor;
-  vertical-align: middle;
-}
-.motion:not([data-paused]) svg:last-child,
-.motion[data-paused] svg:first-child {
-  display: none;
 }
 @media screen {
   .masthead {
@@ -304,6 +286,10 @@ a:hover {
   }
   .art:has(.particles:not([hidden])) {
     background-image: none;
+  }
+  .art:has(.particles[hidden]) {
+    /* The 560px still has 15 transparent pixels beyond the outer ring. */
+    translate: calc(100% * 15 / 560);
   }
   [data-theme="dark"] .art:has(.particles[hidden]),
   [data-theme="dark"] .particles canvas,
@@ -628,9 +614,6 @@ figcaption::before {
 }
 
 @media screen and (max-width: 1080px) {
-  .art {
-    margin-right: 0.8rem;
-  }
   .identity img {
     width: 5rem;
     height: auto;
@@ -678,16 +661,7 @@ figcaption::before {
     grid-row: 1;
     width: min(100vw - 14.5rem, 11rem);
     /* Keep the orbit clear of the ribbon as the viewport narrows. */
-    margin: clamp(1.25rem, 6.75rem - 21vw, 2.5rem) 0 0;
-  }
-  .motion {
-    width: 1.9rem;
-    height: 1.9rem;
-    margin: 0 -0.4rem -0.5rem 0;
-  }
-  .motion svg {
-    width: 0.78rem;
-    height: 0.78rem;
+    margin-top: clamp(1.25rem, 6.75rem - 21vw, 2.5rem);
   }
   .tools {
     gap: 0.5rem;
